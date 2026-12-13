@@ -28,3 +28,32 @@ def seeded(db):
     assert seed(db)
     db.commit()
     return db
+
+
+@pytest.fixture
+def anyio_backend():
+    return "asyncio"
+
+
+@pytest.fixture
+async def client(seeded, anyio_backend):
+    import httpx
+
+    from app.database import get_session
+    from app.main import app
+
+    engine = seeded.get_bind()
+
+    def session_for_request():
+        with Session(engine) as session:
+            yield session
+
+    app.dependency_overrides[get_session] = session_for_request
+    try:
+        async with httpx.AsyncClient(
+            transport=httpx.ASGITransport(app=app),
+            base_url="http://test/api/v1/creator/",
+        ) as client:
+            yield client
+    finally:
+        app.dependency_overrides.pop(get_session)
