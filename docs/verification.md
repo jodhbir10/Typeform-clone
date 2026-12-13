@@ -30,7 +30,8 @@
 | Candidate understands every line | Fail | Interview notes supplied. Only the candidate can demonstrate this in evaluation. |
 | Public GitHub repository and public fresh clone | Pass | Cloned the public repository without credentials. GitHub Actions run [49136864718](https://github.com/jodhbir10/Typeform-clone/actions/runs/49136864718) succeeded. |
 | Hosted public link | Pass | The Vercel workspace loaded the Railway data. An isolated Chromium session completed all six Customer Feedback questions by keyboard. The API returned 201, the thank-you screen appeared and Results showed the new submission. |
-| Hosted restart and redeploy | Fail | Pending repeat checks on the same Railway volume. |
+| Hosted restart | Pass | After the operator restarted Railway, a fresh browser session opened the same response in Results. The API returned the same ID, all six original answers and 16 total submissions for Customer Feedback. |
+| Hosted redeploy | Fail | Unverified at this checkpoint. Repeat the ID and answer check after the next deployment. |
 | Submit both URLs by the deadline | Fail | Both URLs are verified. External submission is pending. The deadline was supplied separately to the candidate. |
 
 ## Additional checks
