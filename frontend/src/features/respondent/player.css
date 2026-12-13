@@ -86,6 +86,7 @@
   overflow-wrap: anywhere;
 }
 .player h1 {
+  text-wrap: balance;
   font-size: clamp(23px, 2.1cqw, 32px);
   line-height: 1.32;
   font-weight: 450;

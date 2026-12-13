@@ -255,7 +255,7 @@ export default function FormPlayer({ form, submit }: Props) {
                     <ArrowRight />
                   </span>
                   {q.title || "Untitled question"}
-                  {q.required && <span aria-label="required">*</span>}
+                  {q.required && <span aria-label="required">&#8288;*</span>}
                 </h1>
                 <p id={"description-" + q.id}>{q.description}</p>
                 <fieldset disabled={busy}>
