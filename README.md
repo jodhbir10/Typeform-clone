@@ -1,10 +1,10 @@
 # Formora
 
-Phase 3 provides a working workspace and draft builder for eight question types. [Windows setup and manual checks](docs/PHASE-3.md) and [creator endpoints](docs/api.md) are included. The public respondent flow, preview, publishing controls, results and deployment are later phases.
+Phase 4 adds preview, publishing, stable share links and one-question-at-a-time responses to the workspace and builder. [API overview](docs/api.md). The results dashboard and deployment are planned for later phases.
 
 **Creator authentication is mocked.** The seed creates one default creator. There is no login or access control. Use fictional data only. CORS limits browser origins and cannot authenticate users.
 
-**Windows users** can follow the [Phase 3 upgrade and builder walkthrough](docs/PHASE-3.md). Use `python -m uv` if PowerShell cannot find uv.
+**Windows users** can follow the [Phase 4 setup and verification guide](docs/PHASE-4.md). Use `python -m uv` if PowerShell cannot find uv.
 
 ## Local setup
 
@@ -53,6 +53,7 @@ Copy the relevant .env.example to .env to override these defaults. The frontend 
 | App | Variable | Default |
 |---|---|---|
 | Backend | DATABASE_URL | sqlite:///./formora.db |
+| Backend | SIGNING_SECRET | Random per process. Set a stable private value of at least 32 characters across restarts and workers to keep open tabs valid. |
 | Backend | FRONTEND_URL | http://localhost:3000 |
 | Backend | DEFAULT_CREATOR_EMAIL | creator@example.com |
 | Frontend | NEXT_PUBLIC_API_URL | http://localhost:8000/api/v1 |
@@ -67,7 +68,11 @@ flowchart TD
     Health --> DB["SQLAlchemy session"]
     Client --> Router
     Swagger["Interactive docs"] --> Router["Creator routers"]
-    Router --> Services["Draft services"]
+    Router --> Services["Draft and publication services"]
+    Client --> Public["Public form router"]
+    Public --> Responses["Snapshot validation and submissions"]
+    Responses --> DB
+    Services --> Snapshot
     Services --> DB
     Seed["Seed command"] --> Snapshot["Snapshot service"]
     Seed --> DB
@@ -95,7 +100,7 @@ erDiagram
 - Draft questions and choices have UUIDs and unique positions per parent. Deleting a draft parent cascades to its editable children. Positions represent order independently of identity.
 - Published versions have unique numbers per form. JSON captures ordered questions, settings and choices. Triggers reject updates and deletes. Responses reference the version with restricted deletion. The version, submission time and ID index supports stable paging. A unique version and submission key pair guards against retries.
 - Each response has at most one answer per question. Scalar values use typed columns for aggregation. A question and type index supports grouping. Multi-select stores one answer_choices row per selected ID. Its composite key prevents repeated choices and a choice index supports counts. Deleting a response cascades to answers and selections.
-- Historical question and choice UUIDs refer to the snapshot. They deliberately have no foreign keys to mutable drafts. The seed tests check membership. Submission validation belongs to the future public API. SQLite enforces declared foreign keys per connection. Timestamps use UTC.
+- Historical question and choice UUIDs refer to the snapshot. They deliberately have no foreign keys to mutable drafts. The seed tests check membership. The public API validates each submission against its issued snapshot. SQLite enforces declared foreign keys per connection. Timestamps use UTC.
 
 ## Checks
 
@@ -123,6 +128,6 @@ The GitHub Actions workflow covers both packages. See [INTERVIEW.md](INTERVIEW.m
 
 ## Browser checks
 
-With the frontend and backend running on ports 3000 and 8000, run `npx playwright install chromium` and `npm run test:e2e` inside frontend. Use a disposable database because these tests create forms. Set CHROMIUM_PATH to use an existing compatible Chromium executable. The full publish and submit test belongs to the results phase.
+With the frontend and backend running on ports 3000 and 8000, run `npx playwright install chromium` and `npm run test:e2e` inside frontend. Use a disposable database because these tests create forms. Set CHROMIUM_PATH to use an existing compatible Chromium executable. Use a fresh seeded database. The publish and submit test checks the response count through the creator API.
 
-Review [the visual comparison](docs/visual-review.md) and [Phase 3 interview questions](INTERVIEW.md).
+Review [the visual comparison](docs/visual-review.md) and [Phase 4 interview questions](INTERVIEW.md).

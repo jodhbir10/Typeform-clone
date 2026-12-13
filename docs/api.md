@@ -30,3 +30,18 @@ All paths in this table are relative to /api/v1/creator/forms. The collection it
 PUT /api/v1/creator/forms/{form_id}/draft?expected_revision=N accepts title, theme, welcome_screen, thank_you_screen and questions. Each question includes a UUID, all settings and an ordered choices array containing UUIDs and labels. The frontend strips server-owned properties and positions. This is a complete replacement of editable content. Omitting an existing question or option from its array removes it from the draft. Use PATCH for isolated fields.
 
 The server validates the form revision, ownership, IDs and settings inside one transaction. New rows use client-generated UUIDs to keep rapid edits associated with the right item before the first save returns. The result is the complete draft with a new revision. Stale writes return 409, invalid batches return 422 and neither changes the saved form.
+
+## Publication and responses
+
+Creator paths below start with /api/v1/creator/forms. Both POST actions require the current expected_revision query parameter. A stale draft returns 409. An incomplete draft returns 422 on publish.
+
+| Method | Path | Success |
+|---|---|---|
+| GET | /{form_id}/publication | 200 with slug, status and latest version metadata |
+| GET | /{form_id}/versions | 200 with newest version metadata first |
+| POST | /{form_id}/publish | 201 with publication status |
+| POST | /{form_id}/unpublish | 200 with closed status |
+
+GET /api/v1/public/forms/{slug} returns form, version_id and token. Unknown links return 404. Closed links return 410. POST to the same path with /responses appended. Send the issued version_id and token, a submission_key UUID and an answers array. Each item contains question_id and value. Use strings for text and email, booleans for yes/no, numbers for numeric questions, integers for ratings and arrays of choice UUID strings for dropdowns and multiple choice. Omit unanswered optional fields.
+
+Invalid answers return 422 with a field such as answers.{question_id}. Success returns only an accepted flag. A new response returns 201. Retrying the same submission key and answers on the same version returns 200. Changing accepted answers under the same key returns 409. Signed older versions remain usable while the form is open.

@@ -118,3 +118,31 @@ The workspace uses a paginated query keyed by search, page and sorting. Mutation
 **What can still go wrong?** Local storage can be unavailable, full or cleared. The editor shows a warning when a backup cannot be written. Browsers can suppress exit prompts. A local backup is browser-specific and can contain private draft content. The API still uses mocked creator authentication.
 
 **What did testing catch?** A delayed response could overwrite later keystrokes in a naive implementation. The browser suite deliberately pauses a write, types more, releases it and reloads. It also tests a failed save, a retry, recovery on reload and edits from two tabs.
+
+## Phase 4 · Publishing and responses
+
+### What changed
+
+The builder drains pending edits before publishing. Share shows the public URL and whether more edits are waiting. Each publish writes an immutable version. The public player shows one prompt at a time and uses the same controls as preview. The server validates each answer, then saves a response and its answers together.
+
+### Design decisions and alternatives
+
+- A live draft would change the questions while someone was answering. A snapshot costs extra space, but captures the wording, options, display order and rules that the respondent actually saw.
+- Reloading the newest version at submit time could reject an answer to a removed question. The browser sends a version ID and a signature bound to the link. An older issued version stays valid while the form is open. Closing a form blocks submissions, including from old tabs. Reopening permits previously issued signatures again.
+- Preview passes no submission function. Separate preview controls would duplicate validation, navigation and keyboard behaviour.
+- A disabled button alone cannot resolve a lost network confirmation. The same attempt keeps its UUID across retries. SQLite serializes the write and a unique key per version protects against duplicates. This is simple for a small demo. Heavy concurrent traffic would justify revisiting SQLite's single writer.
+- The player keeps answers by question ID in memory. Storing answers on a shared computer would expose them to later visitors. Reloading loses unfinished work.
+
+### Interview questions
+
+**Why sign a public version?** The HMAC lets the server check that it issued this combination of slug and version. It proves no identity. Anyone with the public link can respond. Keep the secret stable across workers and restarts.
+
+**How do you prevent stale publishing?** The client waits for autosave. The server checks the saved draft revision in a conditional update before reading the questions. A mismatch returns 409. Creating the snapshot and marking it live happen in one transaction.
+
+**What happens if the server commits but the response is lost?** Retry sends the same key. The service compares normalized answers, including sorted choice IDs. Identical answers get a 200 receipt. Different answers with an accepted key get 409.
+
+**Why validate twice?** The browser provides immediate feedback. The server must enforce the published rules even when someone bypasses the UI. It rejects unknown or repeated question IDs and validates required fields even when omitted.
+
+**What about zero and No?** Both are meaningful. Blank checks look for absent values, empty text and empty selections. Python booleans are also integers, so numeric validation explicitly excludes them.
+
+**How do keyboard shortcuts avoid interference?** Text fields keep their normal typing behaviour. The combobox owns its arrows. Shift+Enter inserts a new line in long text. An exiting slide becomes inert so only the new prompt receives focus.
