@@ -39,3 +39,12 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
+      - uses: actions/setup-python@v6
+        with:
+          python-version-file: backend/.python-version
+      - run: python -m pip install uv==0.13.13
+      - run: uv sync --locked --no-dev
+        working-directory: backend
+      - run: npx playwright install --with-deps chromium
+      - run: bash scripts/browser-check.sh
+        working-directory: .
