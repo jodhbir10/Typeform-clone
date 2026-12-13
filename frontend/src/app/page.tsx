@@ -5,7 +5,7 @@ import { checkHealth } from "../lib/api/client";
 
 export default function Home() {
   const health = useQuery({ queryKey: ["health"], queryFn: checkHealth, retry: false });
-  const status = health.data ? "API and database connected" : "Connection unavailable";
+  const status = health.isSuccess && health.data ? "API and database connected" : "Connection unavailable";
 
   return (
     <main className="grid min-h-dvh place-content-center gap-4 bg-stone-50 text-stone-900">
