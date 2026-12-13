@@ -72,6 +72,17 @@ test("publish the latest edit, keyboard submission, closed page and unchanged li
   expect(
     (await (await page.request.get(root + "/" + id)).json()).response_count,
   ).toBe(1);
+  await page.getByRole("link", { name: "Results", exact: true }).click();
+  const row = page.locator("tbody tr");
+  await expect(row).toHaveCount(1);
+  await expect(row).toContainText("Asha");
+  await row.getByRole("button").click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toContainText("Are you attending?");
+  await expect(dialog.getByText("Yes", { exact: true })).toBeVisible();
+  await expect(dialog.getByText("Asha", { exact: true })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await page.getByRole("link", { name: "Share", exact: true }).click();
   await btn(page, "Unpublish").click();
   await btn(page, "Close form").click();
   await expect(btn(page, "Republish")).toBeVisible();
