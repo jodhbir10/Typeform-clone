@@ -5,5 +5,5 @@ export default async function ResultsPage({
   params: Promise<{ formId: string }>;
 }) {
   const { formId } = await params;
-  return <Results id={formId} />;
+  return <Results key={formId} id={formId} />;
 }

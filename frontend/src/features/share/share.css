@@ -1,14 +1,13 @@
 .sharing {
   min-height: 100dvh;
-  background: var(--panel);
-  padding: 0 0 40px;
-}
-.sharing header {
   background: white;
-  padding: 16px 3%;
+  padding: 0 16px 14px;
+}
+.sharing > header.formHeader {
+  background: white;
   border-bottom: 1px solid var(--line);
 }
-.sharing a,
+.sharing section a,
 .shareIntro,
 .sharing h2,
 .linkLine {
@@ -19,15 +18,12 @@
 .sharing a:hover {
   text-decoration: underline;
 }
-.sharing section {
-  width: min(92%, 730px);
-  margin: 10vh auto;
-}
 .shareIntro {
-  margin: 0 0 24px;
+  margin: 0 0 36px;
+  justify-content: center;
   gap: 16px;
 }
-.shareIntro h1 {
+.sharing .shareIntro h2 {
   font-size: clamp(24px, 3vw, 34px);
   letter-spacing: -0.03em;
   overflow-wrap: anywhere;
@@ -83,4 +79,31 @@
 }
 .sharing footer {
   margin-top: 20px;
+}
+
+.linkLine button {
+  order: -1;
+}
+.sharing section {
+  background: var(--panel);
+  width: 100%;
+  margin: 0;
+  min-height: calc(100dvh - 70px);
+  border-radius: var(--radius);
+  padding: 8vh max(14px, calc((100% - 690px) / 2));
+}
+@media (max-width: 540px) {
+  .sharing {
+    padding-inline: 6px;
+  }
+  .linkLine {
+    flex-wrap: wrap;
+  }
+  .linkLine input {
+    flex-basis: 100%;
+  }
+  .linkLine button {
+    order: 1;
+    width: 100%;
+  }
 }

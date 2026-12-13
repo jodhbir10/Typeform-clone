@@ -1,9 +1,8 @@
 "use client";
 import { useRef, useState } from "react";
-import Link from "next/link";
+import { FormHeader } from "../../components/FormHeader";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
-  ArrowLeft,
   Copy,
   ExternalLink,
   Link2,
@@ -76,24 +75,20 @@ export default function Share({ id }: { id: string }) {
       setManual(true);
     }
   }
-  const create = "/forms/" + id + "/create";
+
   return (
     <main className="sharing">
-      <header className="bar">
-        <Link href={create}>
-          <ArrowLeft />
-          Create
-        </Link>
-        <strong>Share</strong>
-        <Link href={"/forms/" + id + "/results"}>Results</Link>
-        <Link href="/">Forms</Link>
-      </header>
+      <FormHeader
+        id={id}
+        current="Share"
+        title={form.data?.title ?? "Share form"}
+      />
       <section>
         <div className="shareIntro">
           <span className="tile">
             <Link2 />
           </span>
-          <h1>{form.data?.title ?? "Share form"}</h1>
+          <h2>Share your form</h2>
         </div>
         <div className="shareCard">
           <h2>

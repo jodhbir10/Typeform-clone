@@ -12,6 +12,7 @@ export type Submission = {
 export type ResponsePage = {
   title: string;
   total: number;
+  versions: number[];
   page: number;
   page_size: number;
   columns: Column[];
@@ -42,8 +43,19 @@ function path(id: string) {
   return "/creator/forms/" + id;
 }
 export const results = {
-  list: (id: string, page: number) =>
-    request<ResponsePage>(path(id) + "/responses?page=" + page),
+  list: (
+    id: string,
+    page: number,
+    search: string,
+    days: string,
+    version: string,
+  ) => {
+    const params = new URLSearchParams({ page: String(page) });
+    if (search) params.set("search", search);
+    if (days) params.set("days", days);
+    if (version) params.set("version", version);
+    return request<ResponsePage>(path(id) + "/responses?" + params);
+  },
   detail: (id: string, responseId: string) =>
     request<Detail>(path(id) + "/responses/" + responseId),
   summary: (id: string) => request<Summary>(path(id) + "/summary"),

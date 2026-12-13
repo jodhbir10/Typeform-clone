@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { ChevronLeft, ChevronRight, Clock3 } from "lucide-react";
+import { ChevronLeft, ChevronRight, Clock3, Send } from "lucide-react";
 import { Modal } from "../../components/ui";
 import { results, type ResponsePage, type Value } from "../../lib/api/results";
 import { kinds } from "../builder/questions";
 
-export function display(value: Value | undefined) {
+function display(value: Value | undefined) {
   if (value === undefined) return "—";
   if (typeof value === "boolean") return value ? "Yes" : "No";
   return Array.isArray(value) ? value.join(", ") : String(value);
@@ -92,6 +92,10 @@ export function Responses({
 }) {
   const [selected, setSelected] = useState<string | null>(null);
   const pages = Math.ceil(data.total / data.page_size);
+  const [pinned, setPinned] = useState("");
+  const first = data.columns.find((q) => q.id === pinned) ?? data.columns[0];
+  const rest = data.columns.filter((q) => q.id !== first.id);
+  const kind = kinds[first.type];
   return (
     <>
       <div
@@ -104,18 +108,46 @@ export function Responses({
           <thead>
             <tr>
               <th scope="col">
+                <label className="pinnedField">
+                  <i style={{ background: "var(--" + kind.color + ")" }}>
+                    <kind.icon />
+                  </i>
+                  <select
+                    aria-label="First question column"
+                    value={first.id}
+                    onChange={(e) => setPinned(e.target.value)}
+                  >
+                    {data.columns.map((q) => (
+                      <option key={q.id} value={q.id}>
+                        {q.title}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              </th>
+              <th scope="col">
                 <span>
-                  <Clock3 /> Submitted
+                  <i>
+                    <Clock3 />
+                  </i>{" "}
+                  Response time
                 </span>
               </th>
-              {data.columns.map((q, i) => {
+              <th scope="col">
+                <span>
+                  <i>
+                    <Send />
+                  </i>{" "}
+                  Response type
+                </span>
+              </th>
+              {rest.map((q) => {
                 const kind = kinds[q.type];
                 return (
                   <th key={q.id} scope="col">
                     <span>
                       <i style={{ background: "var(--" + kind.color + ")" }}>
                         <kind.icon />
-                        {i + 1}
                       </i>
                       {q.title}
                     </span>
@@ -137,14 +169,25 @@ export function Responses({
                       "View response submitted " + date(item.submitted_at)
                     }
                   >
-                    <span>
-                      {date(item.submitted_at)}
-                      <small>Version {item.version}</small>
-                    </span>
+                    <span>{display(item.answers[first.id])}</span>
                     <ChevronRight />
                   </button>
                 </th>
-                {data.columns.map((q) => {
+                <td>
+                  <time dateTime={item.submitted_at}>
+                    {new Date(item.submitted_at).toLocaleDateString(undefined, {
+                      dateStyle: "medium",
+                    })}
+                    <br />
+                    {new Date(item.submitted_at).toLocaleTimeString(undefined, {
+                      timeStyle: "short",
+                    })}
+                  </time>
+                </td>
+                <td>
+                  <span className="completePill">Completed</span>
+                </td>
+                {rest.map((q) => {
                   const answer = display(item.answers[q.id]);
                   return (
                     <td key={q.id}>
