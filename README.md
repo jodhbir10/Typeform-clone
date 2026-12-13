@@ -1,0 +1,116 @@
+# Formora
+
+Phase 1 provides a running Next.js connection check, a FastAPI health endpoint, eight SQLite tables, migrations and a fictional demo workspace. The builder, public questionnaire and results screens belong to later phases. There is no live deployment yet.
+
+**Creator authentication is mocked.** The seed creates one default creator. There is no login or access control. Use fictional data only. CORS limits browser origins and cannot authenticate users.
+
+## Local setup
+
+Start from a fresh clone or the extracted formora directory. Use Python 3.12.16, uv 0.13.13, Node 24.24.0 and npm 11.21.3. Install uv with `python -m pip install uv==0.13.13` if needed. Both applications have working local defaults. Run commands inside the specified directory so relative paths resolve consistently.
+
+In terminal one, run the following.
+
+```sh
+cd backend
+uv sync --locked
+uv run alembic upgrade head
+uv run python -m app.seed
+uv run uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+In terminal two, start the production frontend.
+
+```sh
+cd frontend
+npm ci
+npm run build
+npm start -- --hostname 127.0.0.1
+```
+
+Open [localhost:3000](http://localhost:3000) using the hostname localhost to match the allowed origin. For development, substitute `npm run dev -- --hostname 127.0.0.1` for the build and start commands.
+
+### Verify by hand
+
+1. Open [API health](http://localhost:8000/api/v1/health). Expect `{"status":"ok"}`. The check reads the forms table, including when it is empty.
+2. Check for “API and database connected” on the homepage. Stop Uvicorn and press **Check again**. Expect “Connection unavailable”. Restart Uvicorn and retry.
+3. Stop the API and repeat `uv run python -m app.seed` in backend. Expect “Database already populated. Skipped.” The command runs in one transaction and skips databases containing any user.
+4. Inspect backend/formora.db in a SQLite viewer. Run the query below. Customer Feedback and Event Registration each have 15 responses. Employee Engagement Survey is a draft with zero. Restarting either process preserves this file.
+
+```sql
+SELECT f.title, f.is_published, count(r.id) AS submissions
+FROM forms f
+LEFT JOIN published_versions v ON v.form_id = f.id
+LEFT JOIN responses r ON r.published_version_id = v.id
+GROUP BY f.id;
+```
+
+## Configuration
+
+Copy the relevant .env.example to .env to override these defaults. The frontend URL is the exact allowed browser origin. Rebuild Next.js after changing its public API URL.
+
+| App | Variable | Default |
+|---|---|---|
+| Backend | DATABASE_URL | sqlite:///./formora.db |
+| Backend | FRONTEND_URL | http://localhost:3000 |
+| Backend | DEFAULT_CREATOR_EMAIL | creator@example.com |
+| Frontend | NEXT_PUBLIC_API_URL | http://localhost:8000/api/v1 |
+
+## Architecture and API
+
+```mermaid
+flowchart TD
+    Page["Next.js App Router and Tailwind"] --> Query["TanStack Query"]
+    Query --> Client["Typed API client"]
+    Client --> Health["FastAPI health router"]
+    Health --> DB["SQLAlchemy session"]
+    Seed["Seed command"] --> Snapshot["Snapshot service"]
+    Seed --> DB
+    Snapshot --> DB
+    DB --> SQLite[("SQLite")]
+    Alembic["Alembic"] --> SQLite
+```
+
+The only application endpoint in Phase 1 is GET /api/v1/health. Interactive OpenAPI documentation is at [localhost:8000/docs](http://localhost:8000/docs). Pydantic Settings reads environment configuration. SQLAlchemy uses synchronous sessions. Alembic owns schema changes. Run migrations from the repository backend directory before starting the API.
+
+## Schema
+
+```mermaid
+erDiagram
+    USERS ||--o{ FORMS : owns
+    FORMS ||--o{ QUESTIONS : contains
+    QUESTIONS ||--o{ CHOICES : offers
+    FORMS ||--o{ PUBLISHED_VERSIONS : preserves
+    PUBLISHED_VERSIONS ||--o{ RESPONSES : receives
+    RESPONSES ||--o{ ANSWERS : includes
+    ANSWERS ||--o{ ANSWER_CHOICES : selects
+```
+
+- Users have unique emails. Forms have unique public slugs and a workspace index on owner, deletion time and update time. Foreign keys restrict deletion of owners with forms and forms with versions.
+- Draft questions and choices have UUIDs and unique positions per parent. Deleting a draft parent cascades to its editable children. Positions represent order independently of identity.
+- Published versions have unique numbers per form. JSON captures ordered questions, settings and choices. Triggers reject updates and deletes. Responses reference the version with restricted deletion. The version, submission time and ID index supports stable paging. A unique version and submission key pair guards against retries.
+- Each response has at most one answer per question. Scalar values use typed columns for aggregation. A question and type index supports grouping. Multi-select stores one answer_choices row per selected ID. Its composite key prevents repeated choices and a choice index supports counts. Deleting a response cascades to answers and selections.
+- Historical question and choice UUIDs refer to the snapshot. They deliberately have no foreign keys to mutable drafts. The seed tests check membership. Submission validation belongs to the future public API. SQLite enforces declared foreign keys per connection. Timestamps use UTC.
+
+## Checks
+
+From backend, use the following commands. pytest creates temporary databases through real migrations.
+
+```sh
+uv run mypy app
+uv run ruff check .
+uv run ruff format --check .
+uv run alembic check
+uv run pytest -q
+uv build
+```
+
+From frontend, run these checks.
+
+```sh
+npm run typecheck
+npm run lint
+npm test
+npm run build
+```
+
+The GitHub Actions workflow covers both packages. See [INTERVIEW.md](INTERVIEW.md) for a walkthrough and trade-offs.
