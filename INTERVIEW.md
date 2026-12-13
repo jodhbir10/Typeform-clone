@@ -210,3 +210,25 @@ The assignment demo displays the Typeform icon and full wordmark. The README cre
 **Why use a shared logo component?** One SVG mask draws both parts in the current text colour, so the same asset can appear on light and dark forms. The image has an accessible name.
 
 **Why keep the old database filename and storage keys?** Changing them during a visual rename could make an existing database or unsaved drafts appear missing. Keeping stable identifiers avoids a data migration.
+
+## Phase 7 · Deployment and verification
+
+### What changed
+
+The Dockerfile installs locked production dependencies and copies only application and migration files. The startup script derives the SQLite path from the mounted volume, runs migrations, seeds an empty database and replaces the shell with Uvicorn. CI now includes the browser suite and a restart check.
+
+### Why these choices
+
+Vercel hosts the frontend. A separate Railway service can attach a persistent volume for SQLite. Storing the database inside an image would lose new responses when the image changes. Running migrations while building the image would operate before the runtime volume exists. One replica keeps access to the file predictable. A shared hosted database such as PostgreSQL could support more replicas but would change the assignment stack.
+
+### Interview questions
+
+**Why four slashes in the database URL?** SQLAlchemy uses three before a relative SQLite path. The extra slash starts the absolute path /data/formora.db.
+
+**Why does the process fail if no volume path is supplied?** Starting with a temporary database could appear successful and lose submissions at the next deployment. Failing early makes incorrect configuration visible.
+
+**What does the restart test establish?** A separate browser session submits a unique form. The script compares the API result before and after restarting the server on the same directory. This checks startup logic and local persistence. Hosted retention requires a separate restart and redeploy on the real volume.
+
+**Why keep SIGNING_SECRET stable?** The backend needs to verify the tokens it issued before restarting. Rotating it can invalidate forms already open in browsers. Only the API receives this secret.
+
+**Does CORS protect results?** No. It restricts which browser origins can read responses. Anyone can directly call the mock creator API. A real service would need authentication, per-form authorization and limits on submissions.
