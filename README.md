@@ -1,8 +1,10 @@
 # Formora
 
-Phase 1 provides a running Next.js connection check, a FastAPI health endpoint, eight SQLite tables, migrations and a fictional demo workspace. The builder, public questionnaire and results screens belong to later phases. There is no live deployment yet.
+Phase 2 adds [creator REST endpoints](docs/api.md) for forms, questions and choices. The repository also includes a running Next.js connection check, a FastAPI health endpoint, eight SQLite tables, migrations and a fictional demo workspace. The builder, public questionnaire and results screens belong to later phases. There is no live deployment yet.
 
 **Creator authentication is mocked.** The seed creates one default creator. There is no login or access control. Use fictional data only. CORS limits browser origins and cannot authenticate users.
+
+**Windows users** can follow the [Phase 2 upgrade and Swagger walkthrough](docs/PHASE-2.md). Use `python -m uv` if PowerShell cannot find uv.
 
 ## Local setup
 
@@ -63,6 +65,9 @@ flowchart TD
     Query --> Client["Typed API client"]
     Client --> Health["FastAPI health router"]
     Health --> DB["SQLAlchemy session"]
+    Swagger["Interactive docs"] --> Router["Creator routers"]
+    Router --> Services["Draft services"]
+    Services --> DB
     Seed["Seed command"] --> Snapshot["Snapshot service"]
     Seed --> DB
     Snapshot --> DB
@@ -70,7 +75,7 @@ flowchart TD
     Alembic["Alembic"] --> SQLite
 ```
 
-The only application endpoint in Phase 1 is GET /api/v1/health. Interactive OpenAPI documentation is at [localhost:8000/docs](http://localhost:8000/docs). Pydantic Settings reads environment configuration. SQLAlchemy uses synchronous sessions. Alembic owns schema changes. Run migrations from the repository backend directory before starting the API.
+There are 18 creator operations plus GET /api/v1/health. Interactive OpenAPI documentation is at [localhost:8000/docs](http://localhost:8000/docs). Pydantic Settings reads environment configuration. SQLAlchemy uses synchronous sessions. Alembic owns schema changes. Run migrations from the repository backend directory before starting the API.
 
 ## Schema
 

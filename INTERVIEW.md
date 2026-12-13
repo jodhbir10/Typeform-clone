@@ -48,3 +48,43 @@ Start both processes using the README. Show the health request in the browser ne
 ### Evidence
 
 A clean local clone passed 23 backend tests and 4 frontend tests, static checks, migration checks and both builds. Headless Chromium checked the production status page at 375, 768 and 1440 pixels and recovered from a simulated network failure. No hosted CI run, deployment, full form lifecycle or real phone check was performed in this phase.
+
+## Phase 2 · Creator APIs
+
+### What was built
+
+The creator can search, paginate, sort, create, rename, duplicate and soft-delete forms. Questions and choices have independent endpoints, stable IDs and ordered positions. A form copy starts unpublished with a clean history. Try [the Swagger walkthrough](docs/PHASE-2.md) to demonstrate stale edit protection.
+
+### Explain a save
+
+1. The router reads the path IDs, expected_revision and Pydantic body. The schema forbids unknown fields so a caller cannot set owner_id or publication status.
+2. The editing context in services/drafts.py opens a transaction. Its first SQL operation updates the visible form only if its revision matches. RETURNING gives the service the updated form. A stale request gets 409. A deleted or foreign form gets 404.
+3. The service looks up the child within that form. A question edit applies only supplied fields and checks the resulting settings. For example, a new maximum must respect a minimum already in the database.
+4. SQLAlchemy flushes edits before the draft queries. Two ordered queries gather questions and choices. The service returns the current draft and its new revision. The transaction commits on normal exit. Any exception rolls back the revision and the content together.
+
+### Alternatives and trade-offs
+
+- A separate revision read followed by an unconditional update could lose an edit when two tabs save together. The conditional write closes that gap. One form-wide revision can reject unrelated concurrent edits, an acceptable trade-off for a single creator.
+- The whole draft comes back after a child edit. This makes client reconciliation simple and costs more bandwidth for long forms. A larger system could return a changed row plus revision.
+- Moving rows directly can violate the unique position constraint during a swap. Fractional ordering reduces writes but needs occasional rebalancing. Dense integer positions are easy to inspect, and the two-pass method is adequate for these forms.
+- Deleting a form marks it closed and records deleted_at. This protects historical data. A separate retention policy would be necessary for permanent erasure.
+
+### Questions an interviewer might ask
+
+**How does a reorder work?** Compare both the submitted count and ID set against the current siblings. Move existing positions above the previous maximum, flush, and write final positions starting at zero. The transaction hides temporary positions from other readers.
+
+**Why isn't set equality alone enough?** An array containing A, B and B has the same set as A and B. Comparing lengths also catches repeated IDs.
+
+**What if the client sends an invalid maximum?** Validation runs against the merged question. The transaction rolls back, so a corrected edit can reuse the original revision.
+
+**What survives a type change?** The question UUID remains. Dropdown and multiple choice share options. Switching to a different family clears incompatible settings and draft choices. Historical options remain in the published snapshot.
+
+**Why use a correlated count?** Each form's count spans all published versions. Counting responses through versions avoids multiplying results by the number of questions or choices.
+
+**How are cross-form edits prevented?** Form queries constrain the configured owner and deletion status. Question queries constrain the form. Choice lookups constrain the question. This scopes data but cannot establish a real caller's identity.
+
+**Which bug did testing catch?** The database's second-precision automatic timestamp could replace a newer microsecond timestamp on a rapid rename. The revision update now controls the time. A regression test also verifies that changing a colour preserves the font.
+
+### Verification
+
+A fresh local clone passed 42 backend tests and 4 frontend tests, both type checks, both linters, migration checks and production builds. An HTTP test used a copy of the Phase 1 SQLite file, restarted Uvicorn, verified the reordered choices, then removed its test form. The Windows shell instructions and hosted CI were not executed here.

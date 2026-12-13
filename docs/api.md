@@ -1,0 +1,26 @@
+# Creator API
+
+All paths in this table are relative to /api/v1/creator/forms. The collection itself has no trailing slash. Use GET /api/v1/health for readiness and /docs for interactive requests.
+
+| Path | Methods | Purpose |
+|---|---|---|
+| Collection | GET, POST | Search forms or create a titled draft |
+| /{form_id} | GET, PATCH, DELETE | Read, update or soft-delete |
+| /{form_id}/duplicate | POST | Copy editable content to a new draft |
+| /{form_id}/questions | GET, POST | Ordered questions or append |
+| /{form_id}/questions/reorder | PUT | Set the complete order |
+| /{form_id}/questions/{question_id} | GET, PATCH, DELETE | Read, update or delete |
+| /{form_id}/questions/{question_id}/duplicate | POST | Append a copy with new IDs |
+| /{form_id}/questions/{question_id}/choices | GET, POST | Read ordered choices or append a label |
+| /{form_id}/questions/{question_id}/choices/{choice_id} | PATCH, DELETE | Rename or remove a choice |
+| /{form_id}/questions/{question_id}/choices/reorder | PUT | Set the complete choice order |
+
+## Conventions
+
+- Use search, page (starts at 1), page_size (1–100), sort (updated_at, title or response_count) and direction (asc or desc). Defaults are page 1, 20 items, newest first. SQLite's default case folding is strongest for ASCII. Percent and underscore are literal search characters.
+- Every write to an existing form requires the expected_revision query parameter, including duplication. Use the last draft_revision returned by the server. A successful mutation increments it once. Copying a form leaves the source unchanged. The new draft starts at zero.
+- Creates and duplicates return 201. Other successful edits return 200 with the complete draft, including after deleting a question or choice. Form deletion returns 204. Missing or inaccessible records return 404.
+- PATCH changes supplied fields only. Theme supports background, accent and text as six-digit hex colours plus font. Set a theme property to null to remove it. Screen fields are title, description and button. Set welcome_screen to null to disable it.
+- Question types are short_text, long_text, email, number, multiple_choice, dropdown, yes_no and rating. A rating defaults to five. Null clears optional limits. Empty question titles and choices are allowed while drafting. Both choice types keep options when switching between them. Switching to a non-choice type removes draft choices. Snapshots remain unchanged.
+- A reorder body contains an ids array with all sibling UUIDs exactly once. Positions start at zero. To update choices after creation, use the choice endpoints.
+- A 409 conflict requires reloading the server draft and reconciling unsaved changes. Validation failures return 422. Errors contain code, message and an errors array with field and message for each issue. See [the manual check](PHASE-2.md).
