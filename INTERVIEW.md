@@ -146,3 +146,32 @@ The builder drains pending edits before publishing. Share shows the public URL a
 **What about zero and No?** Both are meaningful. Blank checks look for absent values, empty text and empty selections. Python booleans are also integers, so numeric validation explicitly excludes them.
 
 **How do keyboard shortcuts avoid interference?** Text fields keep their normal typing behaviour. The combobox owns its arrows. Shift+Enter inserts a new line in long text. An exiting slide becomes inert so only the new prompt receives focus.
+
+## Phase 5 · Results and summaries
+
+### What changed
+
+The creator can open Results from the workspace, builder or Share. The response table supports search, date and version filters, a selectable first column and ten rows per page. The detail dialog shows the original form. The summary reports all-time totals, choice and rating distributions, number statistics and recent text.
+
+### Why these design choices?
+
+- The server applies filters before pagination. Filtering ten loaded rows in the browser would miss matches on later pages. Offset pagination is easy to explain and supports numbered pages. A cursor would handle high arrival rates better.
+- The service reads a page of response IDs before joining answers. Joining first would let a multi-select response occupy several rows and could split it between pages.
+- Immutable snapshots preserve question wording and option labels. Reading the live draft would change historical answers when a creator edited a label.
+- A streamed summary avoids transferring every submission to the browser. It processes answers in batches of 500. It still scans all matching rows and loads the form's snapshots. For a very large deployment, consider database aggregation or maintained counters after profiling.
+
+### Interview questions
+
+**How do you handle a renamed or deleted question?** The table combines versions by stable ID. Newer headings come first. Removed questions stay accessible. Detail reads only the version that the respondent saw.
+
+**What if the type changes?** Summary groups use both the ID and the type. Old text answers remain separate from a new numeric question. A change of rating scale still combines raw scores, so a new question is better for a different scale.
+
+**How do you avoid double counting?** Joined answer choices are ordered together. The denominator increases once per new answer ID. Each selected choice then increments its own count. Nine Builder selections out of fifteen answers give 60%.
+
+**How do you distinguish zero, No and skipped?** Numeric zero and false are stored values. Missing answers are absent from the response map. The UI checks for undefined before formatting the value.
+
+**Why can a row appear in the summary after a table filter hides it?** The summary is labelled All time. Filters apply only to the Responses tab. Its count describes matching responses.
+
+**Can someone read another form's response by changing an ID?** Detail checks the response's version against the requested form and checks creator scope. Authentication is mocked, so anyone with access to the creator API can still act as the demo creator.
+
+**How would you prove persistence?** Submit through the public route, stop the API, reopen the same database and check the ID, full answer and summary. A hosted redeploy needs its own persistent-volume test.

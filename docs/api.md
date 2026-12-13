@@ -45,3 +45,19 @@ Creator paths below start with /api/v1/creator/forms. Both POST actions require 
 GET /api/v1/public/forms/{slug} returns form, version_id and token. Unknown links return 404. Closed links return 410. POST to the same path with /responses appended. Send the issued version_id and token, a submission_key UUID and an answers array. Each item contains question_id and value. Use strings for text and email, booleans for yes/no, numbers for numeric questions, integers for ratings and arrays of choice UUID strings for dropdowns and multiple choice. Omit unanswered optional fields.
 
 Invalid answers return 422 with a field such as answers.{question_id}. Success returns only an accepted flag. A new response returns 201. Retrying the same submission key and answers on the same version returns 200. Changing accepted answers under the same key returns 409. Signed older versions remain usable while the form is open.
+
+## Results
+
+All three reads are under /api/v1/creator/forms/{form_id}. Unknown or deleted forms return 404. Creator access is mocked. These routes need authentication before handling real personal data.
+
+| GET path | Result |
+|---|---|
+| /responses | Form title, filtered total, versions, page, page size, ordered columns and submission rows |
+| /responses/{response_id} | Original form title, ordered questions, submission time, version and answers. Cross-form IDs return 404. |
+| /summary | All-time response total and per-question statistics across every published version |
+
+Page starts at 1. The page_size default is 10, maximum 100. Search with search (up to 200 characters) on text and email answers. SQLite case folding is limited for non-ASCII characters. The days filter uses a rolling UTC window of 1 to 3650 days. The version filter takes a positive publication number. All filters combine before pagination. Out-of-range pages have an empty items list. Invalid query values return 422.
+
+Response keys are stable question UUIDs. Choice answers are arrays of original labels. Skipped answers are absent. The table also uses a dash for questions absent from an older version. Open the detail to see exactly which questions were asked. Newest submissions come first, with a UUID tie-breaker for equal timestamps. Offset pagination can shift when new submissions arrive.
+
+The summary groups by stable question ID and type. The latest published wording for each group is shown. Renamed choices retain their counts by choice ID. The denominator is the number of nonblank answers to that question. A multi-select response contributes once per selected option. Recent text lists the newest five nonblank answers. No data gives a null average. Rating averages combine raw scores across scales and use the highest published scale for display. Scales above 100 show only observed scores. Avoid changing the scale when the results need to be comparable.

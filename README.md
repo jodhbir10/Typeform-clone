@@ -1,10 +1,10 @@
 # Formora
 
-Phase 4 adds preview, publishing, stable share links and one-question-at-a-time responses to the workspace and builder. [API overview](docs/api.md). The results dashboard and deployment are planned for later phases.
+Phase 5 connects the workspace, builder and sharing flow to a results dashboard. Open a response count to browse submissions, choose the first column, search text, filter by time or version, open individual responses and compare all-time summaries. See the [API overview](docs/api.md). Deployment follows in Phase 7.
 
 **Creator authentication is mocked.** The seed creates one default creator. There is no login or access control. Use fictional data only. CORS limits browser origins and cannot authenticate users.
 
-**Windows users** can follow the [Phase 4 setup and verification guide](docs/PHASE-4.md). Use `python -m uv` if PowerShell cannot find uv.
+**Windows users** can follow the [Phase 5 setup and verification guide](docs/PHASE-5.md). Use `python -m uv` if PowerShell cannot find uv.
 
 ## Local setup
 
@@ -69,6 +69,8 @@ flowchart TD
     Client --> Router
     Swagger["Interactive docs"] --> Router["Creator routers"]
     Router --> Services["Draft and publication services"]
+    Router --> Results["Response pages and summaries"]
+    Results --> DB
     Client --> Public["Public form router"]
     Public --> Responses["Snapshot validation and submissions"]
     Responses --> DB
@@ -81,7 +83,7 @@ flowchart TD
     Alembic["Alembic"] --> SQLite
 ```
 
-There are 19 creator operations plus GET /api/v1/health. Interactive OpenAPI documentation is at [localhost:8000/docs](http://localhost:8000/docs). Pydantic Settings reads environment configuration. SQLAlchemy uses synchronous sessions. Alembic owns schema changes. Run migrations from the repository backend directory before starting the API.
+Creator routes cover drafts, publishing and results. The public endpoints fetch a published form and accept submissions. GET /api/v1/health checks database connectivity. Interactive OpenAPI documentation is at [localhost:8000/docs](http://localhost:8000/docs). Pydantic Settings reads environment configuration. SQLAlchemy uses synchronous sessions. Alembic owns schema changes. Run migrations from the repository backend directory before starting the API.
 
 ## Schema
 
@@ -128,6 +130,6 @@ The GitHub Actions workflow covers both packages. See [INTERVIEW.md](INTERVIEW.m
 
 ## Browser checks
 
-With the frontend and backend running on ports 3000 and 8000, run `npx playwright install chromium` and `npm run test:e2e` inside frontend. Use a disposable database because these tests create forms. Set CHROMIUM_PATH to use an existing compatible Chromium executable. Use a fresh seeded database. The publish and submit test checks the response count through the creator API.
+With the frontend and backend running on ports 3000 and 8000, run `npx playwright install chromium` and `npm run test:e2e` inside frontend. Use a disposable database because these tests create forms. Set CHROMIUM_PATH to use an existing compatible Chromium executable. Use a fresh seeded database. The publish and submit test opens the saved response in Results. The response table uses the most recent published heading for each stable question ID. Individual responses always use original labels. Summaries span all versions and separate question types. See [reporting assumptions](docs/api.md#results).
 
-Review [the visual comparison](docs/visual-review.md) and [Phase 4 interview questions](INTERVIEW.md).
+Review [the visual comparison](docs/visual-review.md) and [Phase 5 interview questions](INTERVIEW.md).

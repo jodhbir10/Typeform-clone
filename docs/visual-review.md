@@ -26,3 +26,17 @@ The supplied images show the workspace and editor. With approval, the following 
 | Closed | Used the same typography and a short explanation with a retry action. No draft or previous answers are shown. |
 
 Reviewed Chromium captures at 375, 768 and 1440 pixels. Also tested touch emulation at 375 by 355 for limited space. A hardware phone test with the system keyboard remains outstanding.
+
+## Phase 5
+
+Reviewed Chromium captures at 1440, 768 and 375 CSS pixels. The table scrolls within its own region. The measured document width matched the viewport across all 24 screen checks.
+
+| Reference | Comparison and changes |
+|---|---|
+| Responses | Moved the form name from a large heading into the breadcrumb. Replaced the segmented switch with underlined tabs. Matched the inset grey background, white grid, small type icons, two-line date and time, completed badges and selectable first question. Kept the supplied Create label and pagination requirement. Replaced generic filters with working time and version selectors. Search covers text and email. |
+| Workspace | The count opens Results in both layouts. The three-dot menu also has Results. Existing status and update columns remain. No subscription banner or simulated completion metric. |
+| Share | Centred the heading above a white card and put Copy link to the left of the URL on desktop. The mobile layout stacks the field and button. Added the shared navigation and retained live status, version and closure controls. |
+| Summary and individual response | Extended the table reference as approved. Cards use the same icons, dividers and neutral surfaces. The modal shows original answers, line breaks and skipped items. One column replaces paired cards on smaller screens. |
+| Empty state | The same tabs remain visible. Zero submissions lead to Share. Zero filtered matches lead to Clear filters. |
+
+The reference includes commercial controls and tools outside this phase. The interface omits billing, spam classification, AI insights, artificial response generation, workflow tools, embed options and bulk actions. Export and completion tracking remain deferred until all core checks pass. No proprietary images, fonts or account information were copied.
