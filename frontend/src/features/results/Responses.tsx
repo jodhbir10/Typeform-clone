@@ -166,7 +166,9 @@ export function Responses({
                       setSelected(item.id);
                     }}
                     aria-label={
-                      "View response submitted " + date(item.submitted_at)
+                      display(item.answers[first.id]) +
+                      " · View response submitted " +
+                      date(item.submitted_at)
                     }
                   >
                     <span>{display(item.answers[first.id])}</span>

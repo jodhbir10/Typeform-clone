@@ -1,5 +1,11 @@
 "use client";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { Ellipsis, X } from "lucide-react";
 
 export function Logo() {
@@ -27,9 +33,12 @@ export function Modal({
   styleName?: string;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
+  useLayoutEffect(() => {
     const dialog = ref.current!;
     dialog.showModal();
+    dialog
+      .querySelector<HTMLElement>('input[type="search"],[data-focus]')
+      ?.focus();
     return () => dialog.close();
   }, []);
   return (
@@ -102,6 +111,7 @@ export function Menu({
               key={name}
               className={name === "Delete" ? "danger" : ""}
               onClick={() => {
+                ref.current?.querySelector("button")?.focus();
                 setOpen(false);
                 run();
               }}

@@ -132,10 +132,10 @@ export default function Workspace() {
             />
           </label>
           <div className="folders">
-            <h3>
+            <h2>
               <Folder />
               Workspaces
-            </h3>
+            </h2>
             <div className="bar">
               Private <ChevronDown />
             </div>
@@ -146,7 +146,7 @@ export default function Workspace() {
               }}
               className="bar"
             >
-              My workspace
+              My workspace{!term && data && <span>{count}</span>}
             </button>
           </div>
           <Link href="/status" className="health">
@@ -277,7 +277,11 @@ export default function Workspace() {
                           <span>
                             <Link
                               className="resultCount"
-                              aria-label={"Results for " + form.title}
+                              aria-label={
+                                form.response_count +
+                                " responses · Results for " +
+                                form.title
+                              }
                               href={"/forms/" + form.id + "/results"}
                             >
                               {form.response_count}

@@ -51,8 +51,8 @@ select {
   min-width: 0;
 }
 :focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 2px;
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: var(--focus-gap);
 }
 svg {
   flex: none;
@@ -88,8 +88,8 @@ svg.lucide {
 }
 .icon {
   padding: 0;
-  width: 32px;
-  height: 32px;
+  width: var(--target);
+  height: var(--target);
   flex: none;
 }
 .bar {
@@ -223,5 +223,60 @@ footer {
   *::after {
     animation: none !important;
     transition: none !important;
+  }
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+.card h2,
+.folders h2 {
+  font-weight: 600;
+}
+button,
+select {
+  min-height: var(--target);
+}
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+dialog {
+  overscroll-behavior: contain;
+}
+dialog header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+.toast {
+  max-width: 94vw;
+  overflow-wrap: anywhere;
+}
+@media (pointer: coarse) {
+  input,
+  textarea,
+  select {
+    font-size: max(16px, 1em);
+  }
+  .segments button {
+    min-height: 40px;
+  }
+}
+@media (forced-colors: active) {
+  button,
+  select,
+  input,
+  textarea {
+    border: 1px solid ButtonText;
+  }
+  [aria-pressed="true"],
+  [aria-current="step"],
+  [aria-checked="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -3px;
+  }
+  :focus-visible {
+    outline: 3px solid Highlight;
   }
 }

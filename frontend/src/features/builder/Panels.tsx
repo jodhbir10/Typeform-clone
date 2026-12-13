@@ -1,3 +1,9 @@
+import {
+  contrast,
+  defaults,
+  readableInk,
+  resolveTheme,
+} from "../../styles/theme";
 import { useState } from "react";
 import { Search, DoorOpen, Flag } from "lucide-react";
 import { Modal } from "../../components/ui";
@@ -80,7 +86,9 @@ export function Picker({
         })}
         {!types.some((k) => matches(kinds[k].name)) &&
           !matches("Welcome Screen") &&
-          !matches("End Screen Thank you") && <p>No matching elements</p>}
+          !matches("End Screen Thank you") && (
+            <p role="status">No matching elements</p>
+          )}
       </div>
     </Modal>
   );
@@ -93,12 +101,6 @@ const palettes = [
   ["Apricot", "#fff0cf", "#483328", "#9b4116"],
   ["Blush", "#fce7e3", "#432b37", "#933356"],
 ];
-export const defaults = {
-  background: "#fafafa",
-  text: "#2b232e",
-  accent: "#2b232e",
-  font: "Segoe UI",
-};
 export function Design({
   theme,
   update,
@@ -109,7 +111,18 @@ export function Design({
   close: () => void;
 }) {
   const [gallery, setGallery] = useState(true);
-  const colors = { ...defaults, ...theme };
+  const colors = resolveTheme(theme);
+  const textRatio = contrast(colors.background, colors.text);
+  const accentRatio = contrast(colors.background, colors.accent);
+  const lowContrast = textRatio < 4.5 || accentRatio < 4.5;
+  function improveContrast() {
+    const ink = readableInk(colors.background);
+    update({
+      ...colors,
+      text: textRatio < 4.5 ? ink : colors.text,
+      accent: accentRatio < 4.5 ? ink : colors.accent,
+    });
+  }
   return (
     <Modal title="Design" styleName="design" close={close}>
       <div className="designBody">
@@ -194,6 +207,16 @@ export function Design({
             >
               Question<div style={{ color: colors.accent }}>Answer</div>
             </div>
+            <p role="status" className="contrastNote">
+              Text contrast {textRatio.toFixed(2)} to 1 · Accent{" "}
+              {accentRatio.toFixed(2)} to 1
+              {lowContrast && " — Aim for at least 4.5 to 1 for both colours."}
+            </p>
+            {lowContrast && (
+              <button className="primary" onClick={improveContrast}>
+                Improve contrast
+              </button>
+            )}
             <button className="outlineBtn" onClick={() => update(defaults)}>
               Reset theme
             </button>
@@ -266,7 +289,7 @@ export function Settings({
   }
   return (
     <>
-      <h3>Answer</h3>
+      <h2>Answer</h2>
       <label className="typeSelect">
         <TypeIcon type={q.type} />
         <select

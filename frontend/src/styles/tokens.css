@@ -22,3 +22,14 @@
   --gap: 16px;
   --side: clamp(230px, 18vw, 320px);
 }
+:root {
+  --target: 32px;
+  --focus-width: 2px;
+  --focus-gap: 3px;
+  --hint-opacity: 0.76;
+}
+@media (pointer: coarse) {
+  :root {
+    --target: 44px;
+  }
+}

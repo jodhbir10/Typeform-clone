@@ -97,7 +97,7 @@
 .player p {
   white-space: pre-wrap;
   font-size: clamp(16px, 1.55cqw, 21px);
-  opacity: 0.74;
+  opacity: 0.9;
   margin-top: 10px;
   line-height: 1.5;
 }
@@ -150,13 +150,13 @@
   outline: none;
 }
 .player [role="group"]:focus-visible {
-  outline: 1px dashed color-mix(in srgb, var(--answer) 36%, transparent);
+  outline: 2px dashed var(--answer);
   outline-offset: 6px;
 }
 .player input::placeholder,
 .player textarea::placeholder {
   color: currentColor;
-  opacity: 0.42;
+  opacity: var(--hint-opacity);
 }
 .player small {
   font-size: 14px;
@@ -399,5 +399,52 @@
   }
   .player fieldset {
     margin-top: 12px;
+  }
+}
+.player [data-focus]:focus-visible {
+  outline-color: var(--answer);
+}
+.player input:focus-visible,
+.player textarea:focus-visible {
+  box-shadow: 0 2px var(--answer);
+}
+.player button:disabled {
+  cursor: default;
+}
+.player .playerTop span:last-child {
+  white-space: nowrap;
+}
+.player .navPair button {
+  width: 44px;
+}
+.player .answers button {
+  min-height: 44px;
+}
+.player .proceed {
+  max-width: 100%;
+}
+.player .answers button span,
+.player [role="option"] {
+  overflow-wrap: anywhere;
+}
+@container (max-width:600px) {
+  .player .actionLine {
+    gap: 8px;
+  }
+  .player .ratingChoices {
+    gap: 6px;
+  }
+  .player .ratingChoices button {
+    min-width: 44px;
+  }
+}
+@media (forced-colors: active) {
+  .player [aria-pressed="true"],
+  .player [data-highlight="true"] {
+    border: 3px solid Highlight;
+  }
+  .progressTrack div {
+    background: Highlight;
+    forced-color-adjust: none;
   }
 }

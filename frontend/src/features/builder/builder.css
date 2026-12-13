@@ -89,7 +89,7 @@
   padding: 16px;
   border-radius: var(--radius);
 }
-.card h3 {
+.card h2 {
   margin-bottom: 16px;
 }
 .toolbar,
@@ -115,7 +115,7 @@
   min-height: 0;
   padding: 18px 11px 12px;
 }
-.pages h3 {
+.pages h2 {
   margin-left: 8px;
 }
 .pageList {
@@ -134,7 +134,7 @@
   cursor: grab;
   padding: 0;
   color: currentColor;
-  opacity: 0.5;
+  opacity: 0.8;
 }
 .grip svg.lucide {
   width: 15px;
@@ -223,7 +223,7 @@
   flex-direction: column;
   gap: 18px;
 }
-.controls h3 {
+.controls h2 {
   color: var(--ink);
   margin-bottom: 0;
 }
@@ -359,7 +359,7 @@
 .underlineSample {
   border-bottom: 1px solid currentColor;
   padding: 5px 0;
-  opacity: 0.43;
+  opacity: var(--hint-opacity);
 }
 .option {
   border: 1px solid color-mix(in srgb, currentColor 55%, transparent);
@@ -371,7 +371,8 @@
   background: color-mix(in srgb, currentColor 6%, var(--paper));
 }
 .sortRow > .option {
-  width: calc(100% - 15px);
+  flex: 1;
+  min-width: 0;
 }
 .option input {
   flex: 1;
@@ -598,7 +599,7 @@
   }
 }
 .editorHeader .crumbs input {
-  width: min(22vw, 360px);
+  width: min(20vw, 340px);
 }
 @media (max-width: 560px) {
   .editorHeader .crumbs input {
@@ -704,5 +705,124 @@
 @media (max-width: 420px) {
   .creatorNav span {
     display: none;
+  }
+}
+.grip {
+  width: 26px;
+  min-height: 32px;
+  flex: none;
+}
+.grip:focus-visible {
+  outline-offset: -2px;
+}
+.prompt :focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.option input::placeholder,
+.startLabel::placeholder {
+  color: currentColor;
+  opacity: var(--hint-opacity);
+}
+.questionRow[data-active="true"] {
+  box-shadow: inset 3px 0 var(--focus);
+}
+.contrastNote {
+  color: var(--muted);
+  font-size: 13px;
+}
+.toolbar .primary {
+  margin-right: 6px;
+}
+.toolbar button:not(.primary) {
+  font-weight: 550;
+}
+@media (max-width: 1000px) {
+  .toolbar .primary {
+    margin-right: 0;
+  }
+  .miniPanel .pages {
+    gap: 6px;
+  }
+  .miniPanel .endings {
+    height: auto;
+  }
+  .miniPanel .pageList {
+    padding-inline: 3px;
+  }
+  .miniPanel .questionRow {
+    margin-block: 3px;
+  }
+  .builder .toolbar {
+    height: auto;
+  }
+}
+@media (max-width: 620px) {
+  .editorHeader .crumbs input {
+    flex: 1;
+    width: 0;
+  }
+  .editorHeader .crumbs {
+    width: 100%;
+  }
+  .editorHeader .saveState {
+    gap: 6px;
+  }
+  .prompt .promptTitle,
+  .titleLine,
+  .sample {
+    font-size: 20px;
+  }
+  .paper .prompt {
+    width: calc(100% - 68px);
+  }
+  .paper.phone .prompt {
+    width: calc(100% - 68px);
+  }
+  .picker .pickGrid {
+    margin-left: 0;
+  }
+  .picker header {
+    padding: 10px 16px;
+  }
+  .option {
+    gap: 5px;
+    padding: 5px;
+  }
+  .toolbar button {
+    white-space: normal;
+  }
+  .builder .toolbar .icon {
+    width: 36px;
+  }
+}
+@media (max-width: 360px) {
+  .builder .toolbar .primary svg,
+  .builder .toolbar button:not(.icon) svg,
+  .saveState > span svg {
+    display: none;
+  }
+  .builder .toolbar button {
+    padding-inline: 4px;
+  }
+  .editorHeader .saveState {
+    gap: 2px;
+  }
+}
+@media (pointer: coarse) {
+  .builder .toolbar,
+  .mode {
+    height: auto;
+  }
+  .builder .editorHeader {
+    height: auto;
+    min-height: 58px;
+  }
+  .grip {
+    width: 32px;
+    min-height: 44px;
+  }
+  .builder .option input {
+    min-height: 36px;
   }
 }

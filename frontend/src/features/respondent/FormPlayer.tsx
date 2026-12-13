@@ -20,6 +20,7 @@ import { ApiError } from "../../lib/api/client";
 import type { AnswerValue, Definition, Entry } from "../../lib/api/publication";
 import { Controls, pick } from "./Controls";
 import { entries, validate, type Answers } from "./validation";
+import { resolveTheme } from "../../styles/theme";
 import "./player.css";
 
 type Props = {
@@ -27,7 +28,8 @@ type Props = {
   submit?: (answers: Entry[], key: string) => Promise<unknown>;
 };
 export default function FormPlayer({ form, submit }: Props) {
-  const { questions, theme } = form;
+  const { questions } = form;
+  const theme = resolveTheme(form.theme);
   const [step, setStep] = useState(form.welcome_screen ? -1 : 0);
   const [direction, setDirection] = useState(1);
   const [answers, setAnswers] = useState<Answers>({});
@@ -70,6 +72,13 @@ export default function FormPlayer({ form, submit }: Props) {
       if (node && viewport) {
         node.style.height = viewport.height + "px";
         node.style.top = viewport.offsetTop + "px";
+        if (
+          node.contains(document.activeElement) &&
+          viewport.scale === 1 &&
+          viewport.height < window.innerHeight
+        ) {
+          document.activeElement?.scrollIntoView({ block: "nearest" });
+        }
       }
     }
     resize();
@@ -192,14 +201,16 @@ export default function FormPlayer({ form, submit }: Props) {
   return (
     <div
       ref={root}
+      role={submit ? "main" : "group"}
+      aria-label={form.title}
       className={"player " + (submit ? "publicPlayer" : "")}
       onKeyDown={keyboard}
       style={
         {
-          "--paper": theme.background ?? "#fafafa",
-          "--question": theme.text ?? "#2b232e",
-          "--answer": theme.accent ?? "#2b232e",
-          fontFamily: (theme.font ?? "Segoe UI") + ", system-ui,sans-serif",
+          "--paper": theme.background,
+          "--question": theme.text,
+          "--answer": theme.accent,
+          fontFamily: theme.font + ", system-ui,sans-serif",
         } as CSSProperties
       }
     >
@@ -255,7 +266,12 @@ export default function FormPlayer({ form, submit }: Props) {
                     <ArrowRight />
                   </span>
                   {q.title || "Untitled question"}
-                  {q.required && <span aria-label="required">&#8288;*</span>}
+                  {q.required && (
+                    <>
+                      <span aria-hidden="true">&#8288;*</span>
+                      <span className="sr-only"> (required)</span>
+                    </>
+                  )}
                 </h1>
                 <p id={"description-" + q.id}>{q.description}</p>
                 <fieldset disabled={busy}>
@@ -302,6 +318,7 @@ export default function FormPlayer({ form, submit }: Props) {
                         const rest = { ...answers };
                         delete rest[q.id];
                         setAnswers(rest);
+                        setFailed(false);
                         setError("");
                       }}
                       disabled={busy}

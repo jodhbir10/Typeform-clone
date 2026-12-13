@@ -40,6 +40,7 @@ function Dropdown({ q, value, change, invalid }: Props) {
           data-focus
           role="combobox"
           aria-autocomplete="list"
+          aria-required={q.required}
           aria-labelledby={"prompt-" + q.id}
           aria-invalid={invalid}
           aria-describedby={"description-" + q.id + " feedback-" + q.id}
@@ -51,6 +52,7 @@ function Dropdown({ q, value, change, invalid }: Props) {
           placeholder="Search or select an option"
           value={open ? term : (selected?.label ?? "")}
           onClick={() => setOpen(true)}
+          onFocus={(e) => e.target.select()}
           onBlur={() => {
             setOpen(false);
             setTerm("");
@@ -59,7 +61,7 @@ function Dropdown({ q, value, change, invalid }: Props) {
             setTerm(e.target.value);
             setOpen(true);
             setIndex(0);
-            if (selected) change([]);
+            if (selected && !e.target.value) change([]);
           }}
           onKeyDown={(e) => {
             if (e.nativeEvent.isComposing) return;
@@ -173,6 +175,7 @@ export function Controls(props: Props) {
       return (
         <input
           {...common}
+          aria-required={q.required}
           type="number"
           min={1}
           max={scale}
@@ -207,6 +210,7 @@ export function Controls(props: Props) {
       <>
         <textarea
           {...common}
+          aria-required={q.required}
           rows={3}
           placeholder="Type your answer here…"
           value={text}
@@ -218,6 +222,7 @@ export function Controls(props: Props) {
   return (
     <input
       {...common}
+      aria-required={q.required}
       type={q.type === "email" ? "email" : "text"}
       inputMode={q.type === "number" ? "decimal" : undefined}
       autoComplete={q.type === "email" ? "email" : "off"}

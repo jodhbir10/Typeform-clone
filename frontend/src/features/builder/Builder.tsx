@@ -25,9 +25,10 @@ import type { Draft, Kind, Question } from "../../types/form";
 import { Menu, Modal } from "../../components/ui";
 import { useAutosave } from "./useAutosave";
 import { newQuestion, kinds, duplicate } from "./questions";
-import { Picker, Design, Settings, TypeIcon, defaults } from "./Panels";
+import { Picker, Design, Settings, TypeIcon } from "./Panels";
 import { QuestionCanvas, ScreenCanvas } from "./Canvas";
 import { Sortable } from "./Sortable";
+import { resolveTheme } from "../../styles/theme";
 import "./builder.css";
 
 export default function Builder({ id }: { id: string }) {
@@ -103,7 +104,7 @@ function Editor({ initial }: { initial: Draft }) {
     : active === "ending"
       ? draft.thank_you_screen
       : null;
-  const theme = { ...defaults, ...draft.theme };
+  const theme = resolveTheme(draft.theme);
   function change(fields: Partial<Draft>) {
     setPublishError("");
     save.change({ ...draft, ...fields });
@@ -150,7 +151,7 @@ function Editor({ initial }: { initial: Draft }) {
   const pages = (
     <>
       <section className="pages card">
-        <h3>Pages</h3>
+        <h2>Pages</h2>
         <div className="pageList">
           <Sortable
             items={draft.questions}
@@ -161,6 +162,8 @@ function Editor({ initial }: { initial: Draft }) {
               <div className="questionRow" data-active={item.id === active}>
                 <button
                   className="selectQuestion"
+                  aria-current={item.id === active ? "step" : undefined}
+                  title={item.title || kinds[item.type].name}
                   onClick={() => select(item.id)}
                 >
                   <TypeIcon type={item.type} number={i + 1} />
@@ -188,7 +191,7 @@ function Editor({ initial }: { initial: Draft }) {
         </button>
       </section>
       <section className="card endings">
-        <h3>Endings</h3>
+        <h2>Endings</h2>
         <button onClick={ending} aria-pressed={active === "ending"}>
           <Flag />
           Thank-you screen
@@ -202,7 +205,7 @@ function Editor({ initial }: { initial: Draft }) {
         <Settings key={q.id} q={q} update={update} />
       ) : screen ? (
         <>
-          <h3>{welcome ? "Welcome Screen" : "Thank-you screen"}</h3>
+          <h2>{welcome ? "Welcome Screen" : "Thank-you screen"}</h2>
           <p>Edit the title and description directly on the canvas.</p>
           {welcome && (
             <button
@@ -218,7 +221,7 @@ function Editor({ initial }: { initial: Draft }) {
         </>
       ) : (
         <>
-          <h3>Answer</h3>
+          <h2>Answer</h2>
           <p>Select a question to edit its settings.</p>
         </>
       )}
@@ -226,6 +229,7 @@ function Editor({ initial }: { initial: Draft }) {
   );
   return (
     <main className="builder">
+      <h1 className="sr-only">Edit {draft.title}</h1>
       <header className="bar editorHeader">
         <div className="crumbs">
           <button
@@ -243,8 +247,8 @@ function Editor({ initial }: { initial: Draft }) {
             onChange={(e) => change({ title: e.target.value })}
           />
         </div>
-        <nav className="creatorNav">
-          <span>Create</span>
+        <nav className="creatorNav" aria-label="Form navigation">
+          <span aria-current="page">Create</span>
           <button onClick={() => navigate("share")}>Share</button>
           <button onClick={() => navigate("results")}>Results</button>
         </nav>
@@ -311,7 +315,7 @@ function Editor({ initial }: { initial: Draft }) {
         </div>
       )}
       <div className="editorGrid">
-        <aside className="leftPane">
+        <aside className="leftPane" aria-label="Form content">
           <div className="card mode">
             <Layers />
             One question at a time
@@ -392,9 +396,9 @@ function Editor({ initial }: { initial: Draft }) {
             </div>
           </div>
         </section>
-        <aside className="rightPane">
+        <aside className="rightPane" aria-label="Question settings">
           <section className="card">
-            <h3>Question</h3>
+            <h2>Question</h2>
             <div className="questionKind">
               {q ? (
                 <>
