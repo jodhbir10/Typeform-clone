@@ -1,10 +1,10 @@
 # Formora
 
-Phase 2 adds [creator REST endpoints](docs/api.md) for forms, questions and choices. The repository also includes a running Next.js connection check, a FastAPI health endpoint, eight SQLite tables, migrations and a fictional demo workspace. The builder, public questionnaire and results screens belong to later phases. There is no live deployment yet.
+Phase 3 provides a working workspace and draft builder for eight question types. [Windows setup and manual checks](docs/PHASE-3.md) and [creator endpoints](docs/api.md) are included. The public respondent flow, preview, publishing controls, results and deployment are later phases.
 
 **Creator authentication is mocked.** The seed creates one default creator. There is no login or access control. Use fictional data only. CORS limits browser origins and cannot authenticate users.
 
-**Windows users** can follow the [Phase 2 upgrade and Swagger walkthrough](docs/PHASE-2.md). Use `python -m uv` if PowerShell cannot find uv.
+**Windows users** can follow the [Phase 3 upgrade and builder walkthrough](docs/PHASE-3.md). Use `python -m uv` if PowerShell cannot find uv.
 
 ## Local setup
 
@@ -34,7 +34,7 @@ Open [localhost:3000](http://localhost:3000) using the hostname localhost to mat
 ### Verify by hand
 
 1. Open [API health](http://localhost:8000/api/v1/health). Expect `{"status":"ok"}`. The check reads the forms table, including when it is empty.
-2. Check for “API and database connected” on the homepage. Stop Uvicorn and press **Check again**. Expect “Connection unavailable”. Restart Uvicorn and retry.
+2. Check for “API and database connected” at http://localhost:3000/status. Stop Uvicorn and press **Check again**. Expect “Connection unavailable”. Restart Uvicorn and retry.
 3. Stop the API and repeat `uv run python -m app.seed` in backend. Expect “Database already populated. Skipped.” The command runs in one transaction and skips databases containing any user.
 4. Inspect backend/formora.db in a SQLite viewer. Run the query below. Customer Feedback and Event Registration each have 15 responses. Employee Engagement Survey is a draft with zero. Restarting either process preserves this file.
 
@@ -65,6 +65,7 @@ flowchart TD
     Query --> Client["Typed API client"]
     Client --> Health["FastAPI health router"]
     Health --> DB["SQLAlchemy session"]
+    Client --> Router
     Swagger["Interactive docs"] --> Router["Creator routers"]
     Router --> Services["Draft services"]
     Services --> DB
@@ -75,7 +76,7 @@ flowchart TD
     Alembic["Alembic"] --> SQLite
 ```
 
-There are 18 creator operations plus GET /api/v1/health. Interactive OpenAPI documentation is at [localhost:8000/docs](http://localhost:8000/docs). Pydantic Settings reads environment configuration. SQLAlchemy uses synchronous sessions. Alembic owns schema changes. Run migrations from the repository backend directory before starting the API.
+There are 19 creator operations plus GET /api/v1/health. Interactive OpenAPI documentation is at [localhost:8000/docs](http://localhost:8000/docs). Pydantic Settings reads environment configuration. SQLAlchemy uses synchronous sessions. Alembic owns schema changes. Run migrations from the repository backend directory before starting the API.
 
 ## Schema
 
@@ -119,3 +120,9 @@ npm run build
 ```
 
 The GitHub Actions workflow covers both packages. See [INTERVIEW.md](INTERVIEW.md) for a walkthrough and trade-offs.
+
+## Browser checks
+
+With the frontend and backend running on ports 3000 and 8000, run `npx playwright install chromium` and `npm run test:e2e` inside frontend. Use a disposable database because these tests create forms. Set CHROMIUM_PATH to use an existing compatible Chromium executable. The full publish and submit test belongs to the results phase.
+
+Review [the visual comparison](docs/visual-review.md) and [Phase 3 interview questions](INTERVIEW.md).

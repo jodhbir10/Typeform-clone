@@ -88,3 +88,33 @@ The creator can search, paginate, sort, create, rename, duplicate and soft-delet
 ### Verification
 
 A fresh local clone passed 42 backend tests and 4 frontend tests, both type checks, both linters, migration checks and production builds. An HTTP test used a copy of the Phase 1 SQLite file, restarted Uvicorn, verified the reordered choices, then removed its test form. The Windows shell instructions and hosted CI were not executed here.
+
+## Phase 3 · Workspace and builder
+
+### What was built
+
+The workspace uses a paginated query keyed by search, page and sorting. Mutations invalidate the listing. The editor loads a server draft once, then edits a local copy. Shared dialogs, CSS tokens and a typed API client keep the UI consistent. QuestionCanvas edits content, Settings edits rules, and Sortable handles pointer and keyboard input. The screen-width toggle changes the editing canvas. The interactive respondent player belongs to Phase 4.
+
+### Walk through a save
+
+1. An input replaces the changed question in a new draft object. The browser renders it immediately. The hook saves a recovery copy and restarts a 500 ms timer.
+2. The timer calls flush. If a save is running, the hook shares that promise. The running loop reads the newest draft after the current request finishes.
+3. The client sends editable fields and the last acknowledged revision. The service checks ownership and claims the revision in one conditional update. Array order determines positions. Existing IDs survive moves, new items get UUIDs and a failed batch rolls back.
+4. After a successful response, the revision advances. If the current object differs from the one sent, the loop sends the newer edit. Otherwise it clears the backup and displays Saved. Returning via Forms waits for the current save.
+5. A failed request retains the local draft. A 409 keeps the browser copy available for download and recovery. Restoring a local copy after a conflict is an explicit replacement, not an automatic merge.
+
+### Likely interview questions
+
+**Why add a full draft endpoint when individual APIs exist?** A paste, move and rename can occur inside one debounce interval. One atomic write keeps all three consistent and avoids interdependent revisions. The cost is sending and processing the whole draft, which is reasonable for modest forms.
+
+**Why use refs and state together?** State renders the editor. Refs let an asynchronous request read the latest draft and revision without relying on the values captured when the request started. One active promise prevents overlapping writes.
+
+**Why generate IDs in the browser?** A question needs a stable key for focus, dragging and edits even before the server replies. The backend rejects duplicate identities and records owned by another form.
+
+**Why avoid using the array index as a React key?** After a reorder, an index can refer to a different item. Using the UUID keeps editor state with the same question.
+
+**Why use a native dialog?** It provides focus containment, Escape handling and a backdrop. The React component handles closing and the action buttons. On narrow screens the same panels are available in dialogs.
+
+**What can still go wrong?** Local storage can be unavailable, full or cleared. The editor shows a warning when a backup cannot be written. Browsers can suppress exit prompts. A local backup is browser-specific and can contain private draft content. The API still uses mocked creator authentication.
+
+**What did testing catch?** A delayed response could overwrite later keystrokes in a naive implementation. The browser suite deliberately pauses a write, types more, releases it and reloads. It also tests a failed save, a retry, recovery on reload and edits from two tabs.

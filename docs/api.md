@@ -24,3 +24,9 @@ All paths in this table are relative to /api/v1/creator/forms. The collection it
 - Question types are short_text, long_text, email, number, multiple_choice, dropdown, yes_no and rating. A rating defaults to five. Null clears optional limits. Empty question titles and choices are allowed while drafting. Both choice types keep options when switching between them. Switching to a non-choice type removes draft choices. Snapshots remain unchanged.
 - A reorder body contains an ids array with all sibling UUIDs exactly once. Positions start at zero. To update choices after creation, use the choice endpoints.
 - A 409 conflict requires reloading the server draft and reconciling unsaved changes. Validation failures return 422. Errors contain code, message and an errors array with field and message for each issue. See [the manual check](PHASE-2.md).
+
+## Atomic builder saves
+
+PUT /api/v1/creator/forms/{form_id}/draft?expected_revision=N accepts title, theme, welcome_screen, thank_you_screen and questions. Each question includes a UUID, all settings and an ordered choices array containing UUIDs and labels. The frontend strips server-owned properties and positions. This is a complete replacement of editable content. Omitting an existing question or option from its array removes it from the draft. Use PATCH for isolated fields.
+
+The server validates the form revision, ownership, IDs and settings inside one transaction. New rows use client-generated UUIDs to keep rapid edits associated with the right item before the first save returns. The result is the complete draft with a new revision. Stale writes return 409, invalid batches return 422 and neither changes the saved form.
