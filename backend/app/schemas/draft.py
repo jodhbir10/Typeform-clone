@@ -153,3 +153,29 @@ class ErrorResponse(BaseModel):
     code: str
     message: str
     errors: list[FieldError]
+
+
+class DraftChoice(ChoiceInput):
+    id: UUID
+
+
+class DraftQuestion(Input):
+    id: UUID
+    type: QuestionType
+    title: str
+    description: str | None
+    required: StrictBool
+    max_length: PositiveInt | None
+    min_value: Number | None
+    max_value: Number | None
+    rating_scale: PositiveInt | None
+    allow_multiple: StrictBool
+    choices: list[DraftChoice]
+
+
+class SaveDraft(Input):
+    title: Title
+    theme: Theme
+    welcome_screen: Screen | None
+    thank_you_screen: Screen
+    questions: list[DraftQuestion]

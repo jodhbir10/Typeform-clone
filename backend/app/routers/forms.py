@@ -4,7 +4,8 @@ from uuid import UUID
 from fastapi import APIRouter, Query
 
 from app.dependencies import Database, Revision
-from app.schemas.draft import CreateForm, Draft, EditForm, FormPage
+from app.schemas.draft import CreateForm, Draft, EditForm, FormPage, SaveDraft
+from app.services import autosave
 from app.services import form_service as forms
 
 router = APIRouter(prefix="/creator/forms", tags=["Forms"])
@@ -47,3 +48,10 @@ def remove(db: Database, form_id: UUID, expected_revision: Revision) -> None:
 @router.post("/{form_id}/duplicate", status_code=201)
 def duplicate(db: Database, form_id: UUID, expected_revision: Revision) -> Draft:
     return forms.duplicate(db, form_id, expected_revision)
+
+
+@router.put("/{form_id}/draft")
+def save_draft(
+    db: Database, form_id: UUID, expected_revision: Revision, data: SaveDraft
+) -> Draft:
+    return autosave.save(db, form_id, expected_revision, data)
