@@ -145,3 +145,13 @@ async def test_empty_and_optional(client):
     assert all(bucket["percentage"] == 0 for bucket in r["distribution"])
     assert (await client.get(url + "/summary")).status_code == 404
     assert (await client.get(url + "/responses")).status_code == 405
+
+
+async def test_filters_before_paging(client):
+    url = await path_for(client, "Customer Feedback") + "/responses"
+    data = (await client.get(url, params={"search": "ASHA", "page_size": 1})).json()
+    assert data["total"] == 1 and data["versions"] == [1]
+    assert "Asha Rao" in data["items"][0]["answers"].values()
+    for params in [{"search": "%"}, {"version": 2}, {"days": 1}]:
+        assert (await client.get(url, params=params)).json()["total"] == 0
+    assert (await client.get(url + "?version=1&days=30")).json()["total"] == 15

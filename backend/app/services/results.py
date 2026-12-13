@@ -1,4 +1,4 @@
-from datetime import UTC
+from datetime import UTC, datetime, timedelta
 from uuid import UUID
 
 from sqlalchemy import func, select
@@ -81,18 +81,48 @@ def fill_answers(
                     break
 
 
-def responses(db: Session, form_id: UUID, page: int, page_size: int) -> ResponsePage:
+def responses(
+    db: Session,
+    form_id: UUID,
+    page: int,
+    page_size: int,
+    search: str,
+    days: int | None,
+    version_filter: int | None,
+) -> ResponsePage:
     form = get_form(db, form_id)
     forms = snapshots(db, form_id)
     columns: dict[UUID, Column] = {}
     for draft in forms.values():
         for q in draft.questions:
             columns.setdefault(q.id, column(q))
+    versions = list(
+        db.scalars(
+            select(PublishedVersion.version_number)
+            .where(PublishedVersion.form_id == form_id)
+            .order_by(PublishedVersion.version_number.desc())
+        )
+    )
     query = (
         select(Response, PublishedVersion.version_number)
         .join(PublishedVersion)
         .where(PublishedVersion.form_id == form_id)
-        .order_by(Response.submitted_at.desc(), Response.id.desc())
+    )
+    if search.strip():
+        # EXISTS keeps one row per response even if several text fields match.
+        match = select(Answer.id).where(
+            Answer.response_id == Response.id,
+            Answer.text_value.icontains(search.strip(), autoescape=True),
+        )
+        query = query.where(match.exists())
+    if days:
+        cutoff = datetime.now(UTC).replace(tzinfo=None) - timedelta(days=days)
+        query = query.where(Response.submitted_at >= cutoff)
+    if version_filter:
+        query = query.where(PublishedVersion.version_number == version_filter)
+    count = db.scalar(select(func.count()).select_from(query.subquery())) or 0
+    query = (
+        query.order_by(Response.submitted_at.desc(), Response.id.desc())
         .offset((page - 1) * page_size)
         .limit(page_size)
     )
@@ -100,7 +130,8 @@ def responses(db: Session, form_id: UUID, page: int, page_size: int) -> Response
     fill_answers(db, rows, forms)
     return ResponsePage(
         title=form.title,
-        total=total(db, form_id),
+        total=count,
+        versions=versions,
         page=page,
         page_size=page_size,
         columns=list(columns.values()),

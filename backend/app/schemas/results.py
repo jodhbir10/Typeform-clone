@@ -24,6 +24,7 @@ class Row(BaseModel):
 class ResponsePage(BaseModel):
     title: str
     total: int
+    versions: list[int]
     page: int
     page_size: int
     columns: list[Column]
