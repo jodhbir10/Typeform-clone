@@ -28,9 +28,10 @@
 | Modular architecture and readable code | Pass | Reviewed routes, services, schemas and feature folders. Type checks and lint passed. Evaluator judgement remains open. |
 | Setup, stack, assumptions, architecture, schema and API docs | Pass | README diagrams, API guide, deployment guide and local clone run. |
 | Candidate understands every line | Fail | Interview notes supplied. Only the candidate can demonstrate this in evaluation. |
-| Public GitHub repository and public fresh clone | Fail | A local clone passed. Public URL and signed-out clone remain unverified. |
-| Hosted public link, restart and redeploy | Fail | No hosted verification. Docker and remote CI have not run here. |
-| Submit both URLs by the deadline | Fail | Neither URL is verified. The deadline was supplied separately to the candidate. |
+| Public GitHub repository and public fresh clone | Pass | Cloned the public repository without credentials. GitHub Actions run [49136864718](https://github.com/jodhbir10/Typeform-clone/actions/runs/49136864718) succeeded. |
+| Hosted public link | Pass | The Vercel workspace loaded the Railway data. An isolated Chromium session completed all six Customer Feedback questions by keyboard. The API returned 201, the thank-you screen appeared and Results showed the new submission. |
+| Hosted restart and redeploy | Fail | Pending repeat checks on the same Railway volume. |
+| Submit both URLs by the deadline | Fail | Both URLs are verified. External submission is pending. The deadline was supplied separately to the candidate. |
 
 ## Additional checks
 

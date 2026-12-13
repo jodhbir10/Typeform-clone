@@ -4,7 +4,9 @@ Independent assignment project. The Typeform mark and wordmark come from [Typefo
 
 Build a survey, publish an immutable version, answer one question at a time and explore the submissions. See the [API overview](docs/api.md), [visual review](docs/visual-review.md) and [deployment instructions](docs/deployment.md).
 
-**Live demo and public repository** are pending account access and hosted verification. The local URLs below are for development.
+[Live workspace](https://typeform-clone-beryl.vercel.app) · [Try Customer Feedback](https://typeform-clone-beryl.vercel.app/to/38qYUyPPsmLPL2N_prnwUrd0) · [Source](https://github.com/jodhbir10/Typeform-clone) · [API health](https://typeform-clone-production-f865e48d.up.railway.app/api/v1/health)
+
+The live frontend runs on Vercel. The FastAPI service uses SQLite on an attached Railway volume. Use fictional answers because the demo workspace is shared. If the sample form changes, use Share on a published form to get its current public link.
 
 ## Tech stack
 
@@ -18,7 +20,14 @@ The frontend uses Next.js App Router, strict TypeScript, Tailwind CSS, dnd-kit, 
 
 ## Local setup
 
-Clone the repository or extract the archive. Open the formora directory. Use Python 3.12.16, uv 0.13.13, Node 24.24.0 and npm 11.21.3. Install uv with `python -m pip install uv==0.13.13` if needed. Both applications have working local defaults. Run commands inside the specified directory so relative paths resolve consistently.
+From a new directory, run the following commands.
+
+```sh
+git clone https://github.com/jodhbir10/Typeform-clone.git formora
+cd formora
+```
+
+If using the archive, open its formora directory instead. Use Python 3.12.16, uv 0.13.13, Node 24.24.0 and npm 11.21.3. Install uv with `python -m pip install uv==0.13.13` if needed. Both applications have working local defaults. Run commands inside the specified directory so relative paths resolve consistently.
 
 In terminal one, run the following.
 
