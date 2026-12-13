@@ -5,14 +5,14 @@ from starlette.exceptions import HTTPException
 
 from app import exceptions
 from app.config import settings
-from app.routers import forms, health, questions
+from app.routers import forms, health, publications, questions
 from app.schemas.draft import ErrorResponse
 
 app = FastAPI(
     title="Formora API",
     version="0.2.0",
     responses={
-        status: {"model": ErrorResponse} for status in (404, 409, 422, 500, 503)
+        status: {"model": ErrorResponse} for status in (404, 409, 410, 422, 500, 503)
     },
 )
 app.add_middleware(
@@ -24,6 +24,7 @@ app.add_middleware(
 app.include_router(health.router, prefix="/api/v1")
 app.include_router(forms.router, prefix="/api/v1")
 app.include_router(questions.router, prefix="/api/v1")
+app.include_router(publications.router, prefix="/api/v1")
 
 app.exception_handler(exceptions.ApiError)(exceptions.api_error)
 app.exception_handler(RequestValidationError)(exceptions.validation_error)
