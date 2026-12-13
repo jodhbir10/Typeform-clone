@@ -1,4 +1,5 @@
 "use client";
+import { Logo } from "../../components/ui";
 import {
   useEffect,
   useLayoutEffect,
@@ -360,7 +361,7 @@ export default function FormPlayer({ form, submit }: Props) {
         </AnimatePresence>
       </div>
       <div className="playerFoot">
-        <span>Formora</span>
+        <Logo />
         {q && (
           <div className="navPair">
             <button

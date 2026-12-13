@@ -59,10 +59,8 @@
   padding-bottom: max(17px, env(safe-area-inset-bottom));
   min-height: 70px;
 }
-.playerFoot > span {
-  font-weight: 700;
-  letter-spacing: -0.5px;
-  opacity: 0.78;
+.playerFoot > .logo {
+  width: 99px;
 }
 .slides {
   flex: 1;

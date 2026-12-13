@@ -58,7 +58,7 @@ function download(draft: Draft) {
   link.href = URL.createObjectURL(
     new Blob([JSON.stringify(draft, null, 2)], { type: "application/json" }),
   );
-  link.download = "formora-draft.json";
+  link.download = "typeform-draft.json";
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 }

@@ -96,9 +96,11 @@ svg.lucide {
   justify-content: space-between;
 }
 .logo {
-  font-size: 19px;
-  font-weight: 650;
-  letter-spacing: -0.65px;
+  width: 148px;
+  aspect-ratio: 148 / 24;
+  background: currentColor;
+  mask: url("/typeform.svg") center / contain no-repeat;
+  forced-color-adjust: none;
 }
 .avatar,
 .tile {

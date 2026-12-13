@@ -9,7 +9,7 @@ from app.routers import forms, health, public, publications, questions, results
 from app.schemas.draft import ErrorResponse
 
 app = FastAPI(
-    title="Formora API",
+    title="Typeform API",
     version="0.2.0",
     responses={
         status: {"model": ErrorResponse} for status in (404, 409, 410, 422, 500, 503)

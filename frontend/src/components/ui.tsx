@@ -9,17 +9,7 @@ import {
 import { Ellipsis, X } from "lucide-react";
 
 export function Logo() {
-  return (
-    <span className="logo" aria-label="Formora">
-      <svg viewBox="0 0 36 36" width="32" height="32" aria-hidden>
-        <rect width="36" height="36" rx="10" fill="#382f3b" />
-        <path d="M9 9h20l-5 6H9z" fill="#dfc0fc" />
-        <path d="M9 17h15l-5 6H9z" fill="white" />
-        <path d="M9 23h8l-8 7z" fill="#9edcc9" />
-      </svg>
-      Formora
-    </span>
-  );
+  return <span className="logo" role="img" aria-label="Typeform" />;
 }
 export function Modal({
   title,
