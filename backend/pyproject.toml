@@ -1,0 +1,35 @@
+[project]
+name = "formora-api"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "alembic==1.20.1",
+    "email-validator==2.4.0",
+    "fastapi==0.168.0",
+    "pydantic==2.14.4",
+    "pydantic-settings==2.16.4",
+    "sqlalchemy==2.1.10",
+    "uvicorn==0.56.0",
+]
+
+[build-system]
+requires = ["uv_build==0.13.13"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "app"
+module-root = ""
+
+[tool.mypy]
+strict = true
+
+[tool.ruff.lint]
+extend-select = ["I"]
+
+[dependency-groups]
+dev = [
+    "httpx==0.29.0",
+    "mypy==2.4.1",
+    "pytest==9.2.0",
+    "ruff==0.17.7",
+]
