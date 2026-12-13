@@ -142,3 +142,14 @@ class FormPage(BaseModel):
     total: int
     page: int
     page_size: int
+
+
+class FieldError(BaseModel):
+    field: str
+    message: str
+
+
+class ErrorResponse(BaseModel):
+    code: str
+    message: str
+    errors: list[FieldError]
