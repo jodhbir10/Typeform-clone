@@ -1,0 +1,24 @@
+:root {
+  --ink: #39313e;
+  --muted: #6b626f;
+  --canvas: #faf9fa;
+  --panel: #f7f7f8;
+  --hover: #ededf0;
+  --line: #e2dfe4;
+  --teal: #147762;
+  --white: #fff;
+  --danger: #ad2940;
+  --purple: #ded5ff;
+  --green: #c5e6bd;
+  --pink: #facfdc;
+  --blue: #bfdefb;
+  --yellow: #ffe29d;
+  --radius: 12px;
+  --small: 8px;
+  --shadow: 0 8px 32px #28202e1a;
+  --focus: #645284;
+  --speed: 150ms;
+  --sans: "Segoe UI", system-ui, sans-serif;
+  --gap: 16px;
+  --side: clamp(230px, 18vw, 320px);
+}

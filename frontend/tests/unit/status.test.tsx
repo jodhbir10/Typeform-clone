@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { fireEvent, render, screen, cleanup } from "@testing-library/react";
 import { afterEach, expect, test, vi } from "vitest";
-import Home from "../../src/app/page";
+import Home from "../../src/app/status/page";
 import { Providers } from "../../src/app/providers";
 
 afterEach(() => {
