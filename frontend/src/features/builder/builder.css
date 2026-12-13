@@ -601,11 +601,7 @@
 .editorHeader .crumbs input {
   width: min(20vw, 340px);
 }
-@media (max-width: 560px) {
-  .editorHeader .crumbs input {
-    width: 110px;
-  }
-}
+
 .questionRow .menu > .icon svg {
   transform: rotate(90deg);
 }
@@ -660,9 +656,6 @@
   .editorHeader .outlineBtn span {
     display: none;
   }
-  .editorHeader .crumbs input {
-    width: 20vw;
-  }
 }
 @media (max-width: 620px) {
   .editorHeader {
@@ -676,9 +669,7 @@
     max-width: 100%;
     grid-column: 1/-1;
   }
-  .editorHeader .crumbs input {
-    width: 60vw;
-  }
+
   .creatorNav span {
     display: flex;
   }
@@ -687,7 +678,7 @@
     gap: 3px;
   }
   .editorHeader .saveState {
-    gap: 4px;
+    gap: 6px;
     font-size: 12px;
   }
   .editorHeader .saveState button {
@@ -765,9 +756,7 @@
   .editorHeader .crumbs {
     width: 100%;
   }
-  .editorHeader .saveState {
-    gap: 6px;
-  }
+
   .prompt .promptTitle,
   .titleLine,
   .sample {

@@ -84,9 +84,30 @@ export function Menu({
         if (!ref.current?.contains(e.relatedTarget)) setOpen(false);
       }}
       onKeyDown={(e) => {
+        if (!open) return;
         if (e.key === "Escape") {
+          e.preventDefault();
+          e.stopPropagation();
           setOpen(false);
           ref.current?.querySelector("button")?.focus();
+        }
+        if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+          e.preventDefault();
+          const actions = Array.from(
+            e.currentTarget.querySelectorAll<HTMLButtonElement>(
+              ".popover button",
+            ),
+          );
+          const current = actions.findIndex(
+            (item) => item === document.activeElement,
+          );
+          const next =
+            e.key === "ArrowDown"
+              ? current + 1
+              : current <= 0
+                ? actions.length - 1
+                : current - 1;
+          actions[next % actions.length]?.focus();
         }
       }}
     >

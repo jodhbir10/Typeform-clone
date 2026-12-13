@@ -58,9 +58,16 @@ export default function FormPlayer({ form, submit }: Props) {
     });
     if (node) {
       node.scrollTop = 0;
-      node
-        .querySelector<HTMLElement>("[data-focus]")
-        ?.focus({ preventScroll: true });
+      const control = node.querySelector<HTMLElement>("[data-focus]");
+      control?.focus({ preventScroll: true });
+      // Long descriptions can push the input below a small viewport.
+      if (
+        control &&
+        control.getBoundingClientRect().top >=
+          node.getBoundingClientRect().bottom
+      ) {
+        control.scrollIntoView({ block: "nearest" });
+      }
     }
     return () => clearTimeout(timer.current);
   }, [step]);

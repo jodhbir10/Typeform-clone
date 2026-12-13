@@ -385,7 +385,7 @@ export default function Workspace() {
               <label>
                 Form name
                 <input
-                  autoFocus
+                  data-focus
                   required
                   className="field"
                   placeholder="New form"

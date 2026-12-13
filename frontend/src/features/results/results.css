@@ -46,7 +46,7 @@
 }
 .resultTools label,
 .pinnedField {
-  height: 34px;
+  height: max(34px, var(--target));
   border: 1px solid var(--line);
   background: white;
   border-radius: var(--small);

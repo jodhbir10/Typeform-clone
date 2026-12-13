@@ -214,7 +214,8 @@ article.row:hover {
   gap: 14px;
 }
 .cards .row {
-  grid-template-columns: 1fr auto;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
   gap: 14px;
   padding: 16px;
 }
@@ -223,8 +224,10 @@ article.row:hover {
   grid-row: 1;
   justify-self: end;
 }
-.cards a {
-  grid-column: 1;
+.cards .row > a {
+  grid-column: 1/-1;
+  padding-right: var(--target);
+  gap: 16px;
   grid-row: 1;
   flex-direction: column;
   align-items: start;
@@ -267,7 +270,7 @@ article.row:hover {
 @media (max-width: 660px) {
   .rows .row {
     grid-template-columns: minmax(0, 1fr) auto var(--target);
-    gap: 8px;
+    gap: 6px;
   }
   .rows .menu {
     grid-area: 1/3;
@@ -278,9 +281,7 @@ article.row:hover {
   .rows .row > span:nth-child(3):after {
     content: " responses";
   }
-  .rows time {
-    grid-column: 2/4;
-  }
+
   .stats {
     gap: 8px;
     margin: 16px 0;
@@ -295,7 +296,6 @@ article.row:hover {
   }
 }
 .row a.resultCount {
-  display: inline-flex;
   color: var(--teal);
   font-weight: 600;
 }
@@ -309,15 +309,6 @@ article.row:hover {
 }
 .row .resultCount:focus-visible {
   border-radius: 4px;
-}
-.cards .row {
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: start;
-}
-.cards .row > a {
-  grid-column: 1/-1;
-  padding-right: var(--target);
-  gap: 16px;
 }
 .cards .row > a b {
   font-size: 16px;
@@ -375,9 +366,7 @@ article.row:hover {
     grid-column: 1/-1;
     font-size: 12px;
   }
-  .rows .row {
-    gap: 6px;
-  }
+
   .workspace .stats > div {
     padding: 12px;
   }
