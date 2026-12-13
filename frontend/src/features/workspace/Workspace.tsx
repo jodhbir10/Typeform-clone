@@ -1,6 +1,11 @@
 "use client";
 import { useState, useEffect } from "react";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  keepPreviousData,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import {
@@ -48,6 +53,7 @@ export default function Workspace() {
   const result = useQuery({
     queryKey: ["workspace", term, page, sort],
     queryFn: () => forms.list(term, page, sort),
+    placeholderData: keepPreviousData,
     retry: false,
   });
   const data = result.data;
@@ -196,13 +202,19 @@ export default function Workspace() {
               <>
                 {count > 0 ? (
                   <>
-                    <div className="stats">
+                    <div className="stats" aria-busy={result.isFetching}>
                       <div>
                         <div className="tile lilac">
                           <Layers />
                         </div>
                         <div>
-                          <span>{term ? "Matching forms" : "Total forms"}</span>
+                          <span>
+                            {result.isPlaceholderData
+                              ? "Updating forms…"
+                              : term
+                                ? "Matching forms"
+                                : "Total forms"}
+                          </span>
                           <strong>{count}</strong>
                         </div>
                       </div>
