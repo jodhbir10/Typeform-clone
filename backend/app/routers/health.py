@@ -1,3 +1,5 @@
+from typing import Annotated
+
 from fastapi import APIRouter, Depends
 from sqlalchemy import text
 from sqlalchemy.orm import Session
@@ -8,6 +10,6 @@ router = APIRouter()
 
 
 @router.get("/health")
-def health(session: Session = Depends(get_session)) -> dict[str, str]:
+def health(session: Annotated[Session, Depends(get_session)]) -> dict[str, str]:
     session.execute(text("SELECT 1 FROM forms LIMIT 1"))
     return {"status": "ok"}
