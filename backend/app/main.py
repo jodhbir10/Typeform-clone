@@ -5,7 +5,7 @@ from starlette.exceptions import HTTPException
 
 from app import exceptions
 from app.config import settings
-from app.routers import forms, health
+from app.routers import forms, health, questions
 
 app = FastAPI(title="Formora API")
 app.add_middleware(
@@ -16,6 +16,7 @@ app.add_middleware(
 )
 app.include_router(health.router, prefix="/api/v1")
 app.include_router(forms.router, prefix="/api/v1")
+app.include_router(questions.router, prefix="/api/v1")
 
 app.exception_handler(exceptions.ApiError)(exceptions.api_error)
 app.exception_handler(RequestValidationError)(exceptions.validation_error)
