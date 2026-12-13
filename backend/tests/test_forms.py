@@ -132,3 +132,32 @@ async def test_invalid_form_inputs(client):
     assert (await client.delete(url)).status_code == 422
     assert (await client.get(url)).json()["draft_revision"] == 0
     assert (await client.get("bogus")).json()["code"] == "HTTP_ERROR"
+
+
+async def test_rapid_edits_keep_precise_time_and_nested_fields(client):
+    original = (await client.post("forms", json={"title": "Rapid edits"})).json()
+    url = "forms/" + original["id"]
+    first = (
+        await client.patch(
+            url + "?expected_revision=0",
+            json={
+                "theme": {"accent": "#222222", "font": "Inter"},
+                "welcome_screen": {"title": "Welcome", "button": "Go"},
+            },
+        )
+    ).json()
+    second = (
+        await client.patch(
+            url + "?expected_revision=1",
+            json={"theme": {"accent": "#abcdef"}, "welcome_screen": {"title": "Hello"}},
+        )
+    ).json()
+    from datetime import datetime
+
+    assert (
+        datetime.fromisoformat(original["updated_at"])
+        < datetime.fromisoformat(first["updated_at"])
+        < datetime.fromisoformat(second["updated_at"])
+    )
+    assert second["theme"] == {"accent": "#abcdef", "font": "Inter"}
+    assert second["welcome_screen"]["button"] == "Go"

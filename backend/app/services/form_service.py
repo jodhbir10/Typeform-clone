@@ -76,13 +76,25 @@ def edit(db: Session, form_id: UUID, revision: int, data: EditForm) -> Draft:
         if data.title is not None:
             form.title = data.title
         if data.theme is not None:
-            form.theme = data.theme.model_dump(exclude_none=True)
+            theme = dict(form.theme)
+            for key, value in data.theme.model_dump(exclude_unset=True).items():
+                if value is None:
+                    theme.pop(key, None)
+                else:
+                    theme[key] = value
+            form.theme = theme
         if "welcome_screen" in data.model_fields_set:
             form.welcome_screen = (
-                data.welcome_screen.model_dump() if data.welcome_screen else None
+                (form.welcome_screen or {})
+                | data.welcome_screen.model_dump(exclude_unset=True)
+                if data.welcome_screen
+                else None
             )
         if data.thank_you_screen is not None:
-            form.thank_you_screen = data.thank_you_screen.model_dump()
+            form.thank_you_screen = (
+                form.thank_you_screen
+                | data.thank_you_screen.model_dump(exclude_unset=True)
+            )
         return draft(db, form)
 
 
