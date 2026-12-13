@@ -1,10 +1,10 @@
 # Formora
 
-Phase 5 connects the workspace, builder and sharing flow to a results dashboard. Open a response count to browse submissions, choose the first column, search text, filter by time or version, open individual responses and compare all-time summaries. See the [API overview](docs/api.md). Deployment follows in Phase 7.
+Phase 6 adds mobile layout refinements, keyboard focus management, theme contrast checks and accessibility tests across the creator and respondent experience. See the [API overview](docs/api.md) and [visual review](docs/visual-review.md). Deployment follows in Phase 7.
 
 **Creator authentication is mocked.** The seed creates one default creator. There is no login or access control. Use fictional data only. CORS limits browser origins and cannot authenticate users.
 
-**Windows users** can follow the [Phase 5 setup and verification guide](docs/PHASE-5.md). Use `python -m uv` if PowerShell cannot find uv.
+**Windows users** can follow the [Phase 6 setup and verification guide](docs/PHASE-6.md). Use `python -m uv` if PowerShell cannot find uv.
 
 ## Local setup
 
@@ -132,4 +132,10 @@ The GitHub Actions workflow covers both packages. See [INTERVIEW.md](INTERVIEW.m
 
 With the frontend and backend running on ports 3000 and 8000, run `npx playwright install chromium` and `npm run test:e2e` inside frontend. Use a disposable database because these tests create forms. Set CHROMIUM_PATH to use an existing compatible Chromium executable. Use a fresh seeded database. The publish and submit test opens the saved response in Results. The response table uses the most recent published heading for each stable question ID. Individual responses always use original labels. Summaries span all versions and separate question types. See [reporting assumptions](docs/api.md#results).
 
-Review [the visual comparison](docs/visual-review.md) and [Phase 5 interview questions](INTERVIEW.md).
+Review [the visual comparison](docs/visual-review.md) and [Phase 6 interview questions](INTERVIEW.md).
+
+## Accessibility checks
+
+Run `npm run test:e2e -- accessibility` in frontend with both servers running on disposable seeded data. Playwright runs axe on representative screens, then checks actual keyboard and touch behaviour. The full suite also exercises keyboard reordering, publishing, submission and results. CI currently runs unit tests and builds. Browser checks are separate.
+
+Under Design, choose Custom theme to check text and accent against the background. Improve contrast appears below 4.5 to 1 and changes only the colours below that threshold. The control is optional. Check the actual form in preview before publishing. Automated checks do not certify every custom theme, device or screen reader.

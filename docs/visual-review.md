@@ -40,3 +40,21 @@ Reviewed Chromium captures at 1440, 768 and 375 CSS pixels. The table scrolls wi
 | Empty state | The same tabs remain visible. Zero submissions lead to Share. Zero filtered matches lead to Clear filters. |
 
 The reference includes commercial controls and tools outside this phase. The interface omits billing, spam classification, AI insights, artificial response generation, workflow tools, embed options and bulk actions. Export and completion tracking remain deferred until all core checks pass. No proprietary images, fonts or account information were copied.
+
+## Phase 6
+
+Reviewed Chromium captures at 375, 768 and 1440 pixels against the supplied desktop references. For screens without a direct reference, I extended the closest supplied layout. Formora keeps its own branding and omits subscription, AI and unrelated navigation controls.
+
+| Screen | Comparison and changes |
+| --- | --- |
+| Workspace list | Kept the pale panels, compact rows and dark create button. Real totals replace the plan banner. The compact layout moves search above the list. Response links include their visible counts in their accessible names. |
+| Grid and actions | Cards use the list colours and give titles room to wrap. Menus support arrow keys. Creation focuses the name field and closing a dialog restores focus. |
+| Builder | Matched the side panels, numbered icons and central canvas. Pages and Settings open separately at smaller widths. The answer hint is darker for readability. |
+| Add content | Kept the searchable picker with coloured icons. It lists the supported elements and adapts to narrow screens. |
+| Design | Kept gallery swatches and added a custom palette check. Improve contrast preserves the background and adjusts only failing foreground colours. Creators may retain their own colours. |
+| Preview and public form | Extended the canvas typography and spacing to welcome, questions, inline errors and thanks. Focus outlines remain visible. Reduced motion removes the slide. Escape cancels dropdown search without losing the prior selection. |
+| Share | Kept the centred link card and dark copy action. Publication status and the public link replace promotional and embed cards. |
+| Results | Retained the underlined tab, type icons, response times and completion badges. The table scrolls within its panel. Row actions include the first answer in their accessible names. |
+| Summary and detail | Extended the table styling to summary cards and a scrollable response dialog. Both use the same typography and question labels. |
+
+All 76 captured states fit the page width. Intentional table scrolling remains. Axe reported zero violations in 28 scanned states. The separate touch test used a 375 by 340 pixel viewport to simulate reduced space. These checks do not certify accessibility. Physical phone keyboards, screen readers, Firefox and Safari remain unverified.

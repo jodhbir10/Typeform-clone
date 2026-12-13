@@ -175,3 +175,30 @@ The creator can open Results from the workspace, builder or Share. The response 
 **Can someone read another form's response by changing an ID?** Detail checks the response's version against the requested form and checks creator scope. Authentication is mocked, so anyone with access to the creator API can still act as the demo creator.
 
 **How would you prove persistence?** Submit through the public route, stop the API, reopen the same database and check the ID, full answer and summary. A hosted redeploy needs its own persistent-volume test.
+
+## Phase 6 · Visual polish and accessibility
+
+### What changed
+
+The workspace makes room for longer names on phones. The builder has named side panels, visible keyboard focus and a selected question indicator. Dialogs focus their first task and return focus on close. Arrow keys navigate action menus. The public player exposes required fields, errors and the main landmark. A cancelled dropdown search preserves the selected answer. The theme editor reports contrast and can correct it with one action.
+
+### Why these choices?
+
+- Native dialogs supply a modal boundary and keyboard behaviour. Opening them in a layout effect lets us focus the intended field after the dialog becomes visible. A custom overlay would need its own focus management.
+- One responsive layout keeps the same draft and answers when the viewport changes. Separate mobile forms could diverge or lose state. The table scrolls inside a labelled region so other controls stay in reach.
+- Warning about contrast preserves the creator's choices. An automatic colour change on every keystroke would make it difficult to edit a palette. The optional fix changes only low-contrast foreground colours.
+- Automated accessibility scans catch missing labels and many contrast problems. They cannot establish whether the interaction actually feels usable. Browser tests also operate the controls and check focus, answers and validation messages.
+
+### Interview questions
+
+**Why did autofocus need a fix?** React mounted the input while the native dialog was still closed. After opening, the browser focused the close button. The dialog now explicitly focuses the intended input after showModal runs.
+
+**How does the contrast calculation work?** Convert the RGB channels to linear values and compute relative luminance. Add 0.05 to the lighter and darker values, then divide the first by the second. The helper compares each foreground against the background using 4.5 to 1 as a conservative target. For a correction it picks whichever of black or white has higher contrast.
+
+**Why include the visible text in an accessible name?** Voice-control users may say the text they see. A descriptive label that omits a visible name or response count can prevent the command from matching.
+
+**Why make the outgoing question inert?** Both screens can exist while the animation runs. Inert prevents users from interacting with the old question. The new screen receives focus. Reduced motion removes the slide.
+
+**Why does Escape behave differently in a dropdown?** The first Escape cancels the search and keeps the previous answer. It stops the event so a parent preview dialog stays open. A later Escape can dismiss the dialog.
+
+**What remains unverified?** Tests use Chromium with simulated touch, a shortened viewport and reduced motion. A physical keyboard overlay, screen-reader announcements and other browser engines need separate checks.
