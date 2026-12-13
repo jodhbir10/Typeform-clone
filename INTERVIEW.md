@@ -202,3 +202,11 @@ The workspace makes room for longer names on phones. The builder has named side 
 **Why does Escape behave differently in a dropdown?** The first Escape cancels the search and keeps the previous answer. It stops the event so a parent preview dialog stays open. A later Escape can dismiss the dialog.
 
 **What remains unverified?** Tests use Chromium with simulated touch, a shortened viewport and reduced motion. A physical keyboard overlay, screen-reader announcements and other browser engines need separate checks.
+
+### Phase 6 branding revision
+
+The assignment demo displays the Typeform icon and full wordmark. The README credits the brand owner. The interface and application logic remain independently implemented.
+
+**Why use a shared logo component?** One SVG mask draws both parts in the current text colour, so the same asset can appear on light and dark forms. The image has an accessible name.
+
+**Why keep the old database filename and storage keys?** Changing them during a visual rename could make an existing database or unsaved drafts appear missing. Keeping stable identifiers avoids a data migration.

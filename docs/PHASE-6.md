@@ -1,15 +1,15 @@
-# Formora · Phase 6
+# Typeform clone · Phase 6
 
 ## Start on Windows
 
-Stop both old servers with Ctrl+C. Extract Formora-Phase-6.zip into `D:\Formora-Phase-6`. Keep the old folder. Use Python with uv 0.13.13 and Node 24.24.0.
+Stop both old servers with Ctrl+C. Extract Typeform-Phase-6.zip into `D:\Typeform-Phase-6`. Keep the old folder. Use Python with uv 0.13.13 and Node 24.24.0.
 
 To keep your Phase 5 forms, copy the stopped backend's formora.db and .env (if present) into the new backend folder before starting it. Keep your custom database path and creator email if applicable. Skip the copy for a fresh seeded demo. No schema changes are required.
 
 Open PowerShell in the new backend. The one-time secret lets already-open forms submit across server restarts. Keep it private and save it in the backend only. If you already have a .env, add SIGNING_SECRET there separately.
 
 ```powershell
-cd D:\Formora-Phase-6\formora\backend
+cd D:\Typeform-Phase-6\formora\backend
 python -m pip install uv==0.13.13
 python -m uv sync --locked
 if (!(Test-Path .env)) {
@@ -24,7 +24,7 @@ python -m uv run uvicorn app.main:app --host 127.0.0.1 --port 8000
 Leave that window running. Open a second PowerShell window.
 
 ```powershell
-cd D:\Formora-Phase-6\formora\frontend
+cd D:\Typeform-Phase-6\formora\frontend
 npm.cmd ci
 npm.cmd run build
 npm.cmd run start

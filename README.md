@@ -1,4 +1,6 @@
-# Formora
+# Typeform clone
+
+Independent assignment project. The Typeform mark and wordmark come from [Typeform](https://www.typeform.com/) and belong to their owner. This demo has no affiliation with Typeform. The original Formora database filename and local draft keys remain for compatibility.
 
 Phase 6 adds mobile layout refinements, keyboard focus management, theme contrast checks and accessibility tests across the creator and respondent experience. See the [API overview](docs/api.md) and [visual review](docs/visual-review.md). Deployment follows in Phase 7.
 

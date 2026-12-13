@@ -43,7 +43,7 @@ The reference includes commercial controls and tools outside this phase. The int
 
 ## Phase 6
 
-Reviewed Chromium captures at 375, 768 and 1440 pixels against the supplied desktop references. For screens without a direct reference, I extended the closest supplied layout. Formora keeps its own branding and omits subscription, AI and unrelated navigation controls.
+Reviewed Chromium captures at 375, 768 and 1440 pixels against the supplied desktop references. For screens without a direct reference, I extended the closest supplied layout. The original Phase 6 build used Formora branding. The revised build uses Typeform branding and omits subscription, AI and unrelated navigation controls.
 
 | Screen | Comparison and changes |
 | --- | --- |
