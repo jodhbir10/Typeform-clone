@@ -617,3 +617,79 @@
 .paper .sample button:hover {
   background: color-mix(in srgb, currentColor 10%, transparent);
 }
+.creatorNav {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  gap: 14px;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.creatorNav span {
+  height: 100%;
+  border-top: 3px solid var(--ink);
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+}
+.editorHeader .saveState {
+  gap: 10px;
+}
+.editorHeader .primary {
+  background: var(--teal);
+}
+.editorHeader .primary:hover {
+  background: #0d5e4d;
+}
+.publishing {
+  position: fixed;
+  inset: 0;
+  background: #ffffffdc;
+  z-index: 60;
+  display: grid;
+  place-content: center;
+}
+@media (max-width: 920px) {
+  .creatorNav {
+    position: static;
+    transform: none;
+  }
+  .creatorNav span,
+  .editorHeader .outlineBtn span {
+    display: none;
+  }
+  .editorHeader .crumbs input {
+    width: 20vw;
+  }
+}
+@media (max-width: 620px) {
+  .editorHeader {
+    height: auto;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4px;
+    padding: 5px;
+  }
+  .editorHeader .crumbs {
+    max-width: 100%;
+    grid-column: 1/-1;
+  }
+  .editorHeader .crumbs input {
+    width: 60vw;
+  }
+  .creatorNav span {
+    display: flex;
+  }
+  .creatorNav {
+    font-size: 13px;
+    gap: 3px;
+  }
+  .editorHeader .saveState {
+    gap: 4px;
+    font-size: 12px;
+  }
+  .editorHeader .saveState button {
+    padding: 7px;
+  }
+}

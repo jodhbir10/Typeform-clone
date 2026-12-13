@@ -133,6 +133,7 @@ export function useAutosave(initial: Draft) {
     draft,
     change,
     flush,
+    savedRevision: () => revision.current,
     status,
     error,
     storageFailed,

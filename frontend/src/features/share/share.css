@@ -1,0 +1,86 @@
+.sharing {
+  min-height: 100dvh;
+  background: var(--panel);
+  padding: 0 0 40px;
+}
+.sharing header {
+  background: white;
+  padding: 16px 3%;
+  border-bottom: 1px solid var(--line);
+}
+.sharing a,
+.shareIntro,
+.sharing h2,
+.linkLine {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sharing a:hover {
+  text-decoration: underline;
+}
+.sharing section {
+  width: min(92%, 730px);
+  margin: 10vh auto;
+}
+.shareIntro {
+  margin: 0 0 24px;
+  gap: 16px;
+}
+.shareIntro h1 {
+  font-size: clamp(24px, 3vw, 34px);
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+.shareIntro .tile {
+  background: var(--purple);
+  width: 44px;
+  height: 44px;
+}
+.shareCard {
+  background: white;
+  padding: clamp(18px, 4vw, 36px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.sharing h2 {
+  font-size: 19px;
+  font-weight: 550;
+}
+.sharing h2 svg {
+  color: var(--teal);
+}
+.sharing p {
+  margin: 8px 0;
+  color: var(--muted);
+}
+.sharing [role="alert"] {
+  color: var(--danger);
+}
+.linkLine {
+  background: var(--panel);
+  margin: 24px 0 12px;
+  padding: 6px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+}
+.linkLine input {
+  flex: 1;
+  padding: 6px;
+}
+.sharing .external {
+  width: fit-content;
+  color: var(--teal);
+  font-weight: 550;
+}
+.shareVersion {
+  margin-top: 18px;
+  color: var(--muted);
+}
+.shareVersion p {
+  font-weight: 600;
+  color: var(--ink);
+}
+.sharing footer {
+  margin-top: 20px;
+}

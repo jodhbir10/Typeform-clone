@@ -17,6 +17,9 @@ import {
   Check,
   LoaderCircle,
 } from "lucide-react";
+import { Preview } from "../respondent/Preview";
+import { publication } from "../../lib/api/publication";
+import { Play } from "lucide-react";
 import { forms } from "../../lib/api/forms";
 import type { Draft, Kind, Question } from "../../types/form";
 import { Menu, Modal } from "../../components/ui";
@@ -61,6 +64,28 @@ function download(draft: Draft) {
 function Editor({ initial }: { initial: Draft }) {
   const save = useAutosave(initial);
   const { draft } = save;
+  const [preview, setPreview] = useState(false);
+  const [publishing, setPublishing] = useState(false);
+  const [publishError, setPublishError] = useState("");
+  async function share(publish: boolean) {
+    if (publishing) return;
+    setPublishError("");
+    setPublishing(true);
+    try {
+      if (!(await save.flush())) return;
+      if (publish)
+        await publication.change(draft.id, save.savedRevision(), true);
+      window.location.assign("/forms/" + draft.id + "/share");
+    } catch (reason) {
+      setPublishError(
+        reason instanceof Error
+          ? reason.message
+          : "Unable to publish. Please retry.",
+      );
+    } finally {
+      setPublishing(false);
+    }
+  }
   const [active, setActive] = useState(initial.questions[0]?.id ?? "");
   const [modal, setModal] = useState<"picker" | "design" | null>(
     initial.questions.length ? null : "picker",
@@ -79,6 +104,7 @@ function Editor({ initial }: { initial: Draft }) {
       : null;
   const theme = { ...defaults, ...draft.theme };
   function change(fields: Partial<Draft>) {
+    setPublishError("");
     save.change({ ...draft, ...fields });
   }
   function update(fields: Partial<Question>) {
@@ -216,7 +242,10 @@ function Editor({ initial }: { initial: Draft }) {
             onChange={(e) => change({ title: e.target.value })}
           />
         </div>
-        <strong>Create</strong>
+        <nav className="creatorNav">
+          <span>Create</span>
+          <button onClick={() => share(false)}>Share</button>
+        </nav>
         <div className="saveState">
           <span role="status">
             {save.status === "Saved" ? (
@@ -226,9 +255,35 @@ function Editor({ initial }: { initial: Draft }) {
             ) : null}
             {save.status}
           </span>
-          <span className="avatar">DC</span>
+          <button
+            className="outlineBtn"
+            aria-label="Preview"
+            onClick={() => setPreview(true)}
+          >
+            <Play />
+            <span>Preview</span>
+          </button>
+          <button
+            className="primary"
+            disabled={publishing}
+            onClick={() => share(true)}
+          >
+            Publish
+          </button>
         </div>
       </header>
+      {preview && <Preview form={draft} close={() => setPreview(false)} />}
+      {publishing && (
+        <div className="publishing" role="status">
+          Saving and opening Share…
+        </div>
+      )}
+      {publishError && (
+        <div role="alert" className="bar warning">
+          {publishError}
+          <button onClick={() => setPublishError("")}>Dismiss</button>
+        </div>
+      )}
       {save.backup && deferred && (
         <button className="outlineBtn" onClick={() => setDeferred(false)}>
           Review unsaved copy
