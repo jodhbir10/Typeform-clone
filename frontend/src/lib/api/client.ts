@@ -44,5 +44,5 @@ export async function request<T>(
       response.status,
     );
   }
-  return response.status === 204 ? undefined : response.json();
+  return response.status === 204 ? (undefined as T) : response.json();
 }
