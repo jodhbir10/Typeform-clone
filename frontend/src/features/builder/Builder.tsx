@@ -67,15 +67,16 @@ function Editor({ initial }: { initial: Draft }) {
   const [preview, setPreview] = useState(false);
   const [publishing, setPublishing] = useState(false);
   const [publishError, setPublishError] = useState("");
-  async function share(publish: boolean) {
+  async function navigate(destination: "share" | "results" | "publish") {
     if (publishing) return;
     setPublishError("");
     setPublishing(true);
     try {
       if (!(await save.flush())) return;
-      if (publish)
+      if (destination === "publish")
         await publication.change(draft.id, save.savedRevision(), true);
-      window.location.assign("/forms/" + draft.id + "/share");
+      const view = destination === "results" ? "results" : "share";
+      window.location.assign("/forms/" + draft.id + "/" + view);
     } catch (reason) {
       setPublishError(
         reason instanceof Error
@@ -244,7 +245,8 @@ function Editor({ initial }: { initial: Draft }) {
         </div>
         <nav className="creatorNav">
           <span>Create</span>
-          <button onClick={() => share(false)}>Share</button>
+          <button onClick={() => navigate("share")}>Share</button>
+          <button onClick={() => navigate("results")}>Results</button>
         </nav>
         <div className="saveState">
           <span role="status">
@@ -266,7 +268,7 @@ function Editor({ initial }: { initial: Draft }) {
           <button
             className="primary"
             disabled={publishing}
-            onClick={() => share(true)}
+            onClick={() => navigate("publish")}
           >
             Publish
           </button>
@@ -275,7 +277,7 @@ function Editor({ initial }: { initial: Draft }) {
       {preview && <Preview form={draft} close={() => setPreview(false)} />}
       {publishing && (
         <div className="publishing" role="status">
-          Saving and opening Share…
+          Saving changes…
         </div>
       )}
       {publishError && (

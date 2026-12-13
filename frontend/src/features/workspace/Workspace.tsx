@@ -275,8 +275,14 @@ export default function Workspace() {
                             </span>
                           </span>
                           <span>
-                            {form.response_count}
-                            {grid && " responses"}
+                            <Link
+                              className="resultCount"
+                              aria-label={"Results for " + form.title}
+                              href={"/forms/" + form.id + "/results"}
+                            >
+                              {form.response_count}
+                              {grid && " responses"}
+                            </Link>
                           </span>
                           <time
                             dateTime={form.updated_at}
@@ -294,6 +300,8 @@ export default function Workspace() {
                           <Menu
                             label={"Actions for " + form.title}
                             actions={{
+                              Results: () =>
+                                router.push("/forms/" + form.id + "/results"),
                               Rename: () => open({ type: "Rename", form }),
                               Duplicate: () =>
                                 changes.mutate({ type: "Duplicate", form }),

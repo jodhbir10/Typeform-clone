@@ -294,3 +294,11 @@ article.row:hover {
     padding: 6px;
   }
 }
+.row a.resultCount {
+  display: inline;
+  color: var(--teal);
+  font-weight: 600;
+}
+.row a.resultCount:hover {
+  text-decoration: underline;
+}

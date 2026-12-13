@@ -1,0 +1,332 @@
+.results {
+  min-height: 100dvh;
+  background: var(--panel);
+}
+.results > header {
+  background: white;
+  padding: 0 3%;
+  height: 62px;
+  border-bottom: 1px solid var(--line);
+}
+.results nav,
+.results a,
+.pagination > div,
+.summaryCards header,
+.resultScroll th > span,
+.results i {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.results nav {
+  height: 100%;
+  gap: 24px;
+  margin-right: 30px;
+}
+.results nav strong {
+  border-top: 3px solid var(--ink);
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+.results a:hover {
+  text-decoration: underline;
+}
+.resultBody {
+  width: min(94%, 1440px);
+  margin: auto;
+  padding: 38px 0;
+}
+.resultBody h1 {
+  font-size: clamp(25px, 2.3vw, 36px);
+  overflow-wrap: anywhere;
+  letter-spacing: -0.03em;
+}
+.resultTools {
+  margin: 18px 0 24px;
+}
+.resultTools .segments span {
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 6px;
+  background: var(--hover);
+  padding: 1px 6px;
+}
+.resultEmpty,
+.resultScroll,
+.summaryCards article {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.resultEmpty {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  padding: 12vh 22px;
+  gap: 10px;
+}
+.resultEmpty > svg.lucide {
+  width: 56px;
+  height: 56px;
+  color: var(--teal);
+  background: #edf8f5;
+  border-radius: 16px;
+  padding: 14px;
+  margin-bottom: 6px;
+}
+.resultEmpty a {
+  background: var(--ink);
+  color: white;
+  margin-top: 10px;
+  border-radius: var(--small);
+  padding: 10px 18px;
+}
+.results h2 {
+  font-weight: 550;
+  font-size: 19px;
+}
+.results p,
+.results small,
+.results dt,
+.responseDialog p {
+  color: var(--muted);
+}
+.resultScroll {
+  overflow: auto;
+  max-height: 64dvh;
+}
+.resultScroll table {
+  border-collapse: separate;
+  border-spacing: 0;
+  min-width: 100%;
+  text-align: left;
+}
+.resultScroll th,
+.resultScroll td {
+  border-bottom: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  padding: 12px 18px;
+  text-align: left;
+}
+.resultScroll th {
+  font-weight: 550;
+  position: sticky;
+  background: white;
+  z-index: 1;
+}
+.resultScroll thead th {
+  top: 0;
+  background: var(--canvas);
+  z-index: 2;
+}
+.resultScroll th:first-child {
+  left: 0;
+}
+.resultScroll thead th:first-child {
+  z-index: 3;
+}
+.resultScroll th > span {
+  min-width: 215px;
+  max-width: 255px;
+  overflow-wrap: anywhere;
+}
+.resultScroll tbody th {
+  padding: 0;
+}
+.resultScroll th button {
+  width: 100%;
+  justify-content: space-between;
+  text-align: left;
+  padding: 12px 18px;
+  white-space: normal;
+}
+.resultScroll small {
+  display: block;
+  font-weight: 400;
+}
+.resultScroll td div {
+  max-width: 255px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.resultScroll tbody tr {
+  cursor: pointer;
+}
+.resultScroll tbody tr:is(:hover, :focus-within) > * {
+  background: #f4f2f8;
+}
+.resultScroll button:focus-visible {
+  outline-offset: -4px;
+}
+.resultScroll tbody tr:last-child > * {
+  border-bottom: 0;
+}
+.results i {
+  padding: 4px 8px;
+  gap: 6px;
+  font-style: normal;
+  font-size: 13px;
+  font-weight: 550;
+  border-radius: 7px;
+  flex: none;
+}
+.pagination {
+  margin: 16px 0;
+  color: var(--muted);
+}
+.pagination button {
+  color: var(--ink);
+}
+.responseDialog {
+  width: min(620px, 94vw);
+}
+.responseDialog header {
+  position: sticky;
+  top: 0;
+}
+.responseDialog h3 {
+  font-size: 18px;
+}
+.responseDialog dl > div {
+  padding: 15px 0;
+  border-top: 1px solid var(--line);
+}
+.responseDialog dt {
+  font-weight: 550;
+}
+.responseDialog dd,
+.summaryCards li {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.responseDialog dd {
+  margin-top: 6px;
+}
+.responseDialog ul {
+  list-style: disc;
+  padding-left: 20px;
+}
+.summaryCards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+.summaryCards article {
+  padding: clamp(20px, 2.3vw, 34px);
+  overflow-wrap: anywhere;
+}
+.summaryCards header {
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 18px;
+}
+.summaryCards header p {
+  margin-top: 4px;
+}
+.summaryCards li {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--hover);
+}
+.summaryCards li:last-child {
+  padding-bottom: 0;
+  border: 0;
+}
+.numericStats {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.numericStats > div {
+  flex: 1;
+  background: var(--panel);
+  padding: 14px;
+  border-radius: var(--small);
+}
+.numericStats dd {
+  font-size: 26px;
+  font-weight: 550;
+}
+.numericStats small {
+  font-size: 16px;
+}
+.breakdown {
+  margin-top: 16px;
+}
+.breakdown .bar span:last-child {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.breakdown .bar b {
+  font-weight: 600;
+}
+.breakdown > div:last-child {
+  background: var(--hover);
+  margin-top: 6px;
+}
+.breakdown > div:last-child,
+.breakdown > div:last-child div {
+  height: 9px;
+  border-radius: 10px;
+}
+.breakdown > div:last-child div {
+  background: var(--teal);
+}
+@media (max-width: 850px) {
+  .summaryCards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .resultBody {
+    padding: 22px 0;
+  }
+  .resultScroll th:first-child {
+    left: auto;
+  }
+  .resultScroll thead th:first-child {
+    z-index: 2;
+  }
+  .resultScroll tbody th {
+    position: static;
+  }
+  .resultScroll th > span {
+    min-width: 170px;
+  }
+}
+@media (max-width: 540px) {
+  .results nav {
+    gap: 14px;
+    margin: 0;
+  }
+  .results .avatar,
+  .resultTools .outlineBtn span {
+    display: none;
+  }
+  .resultTools .segments button,
+  .pagination button {
+    padding: 7px;
+    gap: 5px;
+    font-size: 13px;
+  }
+  .resultTools .outlineBtn {
+    padding: 8px;
+  }
+  .pagination > div {
+    gap: 4px;
+  }
+  .results h2 {
+    font-size: 17px;
+  }
+  .numericStats > div {
+    padding: 8px;
+  }
+  .numericStats dd {
+    font-size: 21px;
+  }
+  .numericStats {
+    gap: 6px;
+  }
+}

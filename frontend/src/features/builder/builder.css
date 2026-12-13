@@ -693,3 +693,16 @@
     padding: 7px;
   }
 }
+@media (max-width: 740px) {
+  .creatorNav button {
+    padding-inline: 5px;
+  }
+  .creatorNav {
+    gap: 4px;
+  }
+}
+@media (max-width: 420px) {
+  .creatorNav span {
+    display: none;
+  }
+}

@@ -85,6 +85,7 @@ export default function Share({ id }: { id: string }) {
           Create
         </Link>
         <strong>Share</strong>
+        <Link href={"/forms/" + id + "/results"}>Results</Link>
         <Link href="/">Forms</Link>
       </header>
       <section>
